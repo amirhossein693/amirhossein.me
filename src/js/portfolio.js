@@ -41,7 +41,7 @@ function initCases() {
     if (!card?.classList.contains('case')) return;
     dialog.querySelector('h2').textContent = card.querySelector('.case-name span').textContent;
     reader.replaceChildren(...Array.from(card.querySelectorAll('.visual,.role,.lead,.story'), n => n.cloneNode(true)));
-    reader.querySelector(".visual").style.removeProperty("--depth");
+    reader.querySelector(".visual")?.style.removeProperty("--depth");
     dialog.dataset.project = card.id;
     dialog.showModal();
     dialog.scrollTop = 0;
@@ -51,9 +51,6 @@ function initCases() {
     const trigger = card.querySelector('summary');
     trigger.setAttribute('aria-haspopup','dialog');
     trigger.onclick = event => {event.preventDefault(); show(card)};
-  }
-  for (const a of document.querySelectorAll('.statement a[href^="#"]')) {
-    a.onclick = e => {e.preventDefault(); show(document.getElementById(a.hash.slice(1)))};
   }
   const reveal = () => show(document.getElementById(location.hash.slice(1)));
   window.addEventListener('hashchange',reveal);

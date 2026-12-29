@@ -1,0 +1,63 @@
+'use strict';
+
+const fa = document.documentElement.lang === 'fa';
+
+
+function initContact() {
+  const button = document.querySelector('.copy');
+  const feedback = document.querySelector('.copied');
+  const address = document.querySelector('.address a').textContent;
+  if (!navigator.clipboard?.writeText) return;
+  button.hidden = false;
+  let clear;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(address);
+      feedback.textContent = fa ? 'کپی شد.' : 'Copied.';
+    } catch {
+      feedback.textContent = fa ? 'نشانی را انتخاب و کپی کنید.' : 'Select the address and copy it manually.';
+    }
+    clearTimeout(clear);
+    clear = setTimeout(() => { feedback.textContent = ''; }, 3200);
+  });
+}
+
+function initCases() {
+  if (!window.HTMLDialogElement) return;
+  const dialog = document.createElement('dialog');
+  dialog.setAttribute('aria-labelledby','project-title');
+  dialog.innerHTML = '<header><h2 id="project-title"></h2><button autofocus type="button">×</button></header><div class="reader"></div>';
+  document.body.append(dialog);
+  const reader = dialog.querySelector('.reader');
+  const close = dialog.querySelector('button');
+  close.setAttribute('aria-label',fa ? 'بستن' : 'Close');
+  close.onclick = () => dialog.close();
+  dialog.onclick = event => {
+    if (event.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if(event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+  };
+  function show(card) {
+    if (!card?.classList.contains('case')) return;
+    dialog.querySelector('h2').textContent = card.querySelector('.case-name span').textContent;
+    reader.replaceChildren(...Array.from(card.querySelectorAll('.visual,.role,.lead,.story'), n => n.cloneNode(true)));
+    reader.querySelector(".visual")?.style.removeProperty("--depth");
+    dialog.dataset.project = card.id;
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    dialog.dispatchEvent(new CustomEvent('projectopen',{bubbles:true}));
+  }
+  for (const card of document.querySelectorAll('.case')) {
+    const trigger = card.querySelector('summary');
+    trigger.setAttribute('aria-haspopup','dialog');
+    trigger.onclick = event => {event.preventDefault(); show(card)};
+  }
+  const reveal = () => show(document.getElementById(location.hash.slice(1)));
+  window.addEventListener('hashchange',reveal);
+  dialog.onclose = () => {
+    if(location.hash.slice(1) === dialog.dataset.project) history.replaceState(null,'',location.pathname+location.search);
+  };
+  reveal();
+}
+initContact();
+initCases();
