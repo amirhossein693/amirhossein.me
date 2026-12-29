@@ -23,9 +23,16 @@ function build() {
   for (const dir of ['fonts/vazirmatn', 'images/icons']) {
     fs.cpSync(path.join(src, dir), path.join(out, dir), { recursive: true });
   }
-  copy('images/aa.svg');
+
   for (const file of ['css/portfolio.css', 'js/portfolio.js', 'images/me.png',
-    'images/portfolio/paynevesht.jpeg', 'images/portfolio/90tv.jpeg', 'images/portfolio/bpikids.jpeg', 'images/awards/ux95.jpg']) {
+    'images/portfolio/90tv.jpeg',
+    'images/portfolio/audiya.jpeg',
+    'images/portfolio/bpikids.jpeg',
+    'images/portfolio/gharar.png',
+    'images/portfolio/mianbook.jpg',
+    'images/portfolio/paynevesht.jpeg',
+    'images/portfolio/phoenix.png',
+    'images/portfolio/sarir.jpg', 'images/awards/ux95.jpg']) {
     copy(file, true);
   }
   for (const page of ['index.html', 'en.html']) {
