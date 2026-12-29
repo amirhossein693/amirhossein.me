@@ -406,15 +406,12 @@ nav a[href="#audiya"],#audiya-title { color:var(--accent) }
 }
 html[dir=rtl] #brand-rail li { direction:rtl }
 #brand-rail img { object-fit:contain; width:112px; height:50px; pointer-events:none }
-#brand-rail img:not([src$=".svg"]) {
-  filter:grayscale(1) invert(1) contrast(1.35) brightness(1.65);
-  mix-blend-mode:screen;
-}
-#brand-rail img[src$="gharar.svg"] { filter:brightness(0) invert(.94) }
-#brand-rail img[src$="newshacast.svg"] { filter:brightness(1.35) }
-#brand-rail img[src$="sazito.png"] { width:128px }
 @media(max-width:600px){
   #brand-rail { padding-block:18px }
   #brand-rail img { height:42px; width:98px }
   #brand-rail li { font-size:14px }
+}
+#brand-rail img[src$="sazito-color.png"] { width:128px }
+#brand-rail li:has(img:is([src$="farafan-color.png"],[src$="sazito-color.png"],[src$="tavanito-color.png"],[src$="gharar.svg"])) {
+  background: radial-gradient(ellipse 51% 45% at 50% 27%, #b7ced955 10%, transparent 99%);
 }
