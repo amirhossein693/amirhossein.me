@@ -61,3 +61,59 @@ function initCases() {
 }
 initContact();
 initCases();
+
+function initBrandRail() {
+  const rail = document.getElementById('brand-rail');
+  const button = document.querySelector('.brand-toggle');
+  const list = rail.querySelector('ul');
+  const clone = list.cloneNode(true);
+  clone.setAttribute('aria-hidden', 'true');
+  rail.append(clone);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = reduced.matches;
+  let visible = false, hovering = false, touching = false;
+  let frame, last, position = 0, width = list.offsetWidth;
+
+  function tick(now) {
+    const dt = Math.min(64, now - last);
+    last = now;
+    position = (position + dt * .036) % width;
+    rail.scrollLeft = Math.round(position);
+    frame = requestAnimationFrame(tick);
+  }
+
+  function sync() {
+    cancelAnimationFrame(frame);
+    button.dataset.paused = String(paused);
+    const label = paused
+      ? (fa ? 'ادامهٔ حرکت برندها' : 'Play brand carousel')
+      : (fa ? 'توقف حرکت برندها' : 'Pause brand carousel');
+    button.setAttribute('aria-label', label);
+    button.title = label;
+    if (!visible || paused || hovering || touching || document.hidden ||
+        rail.matches(':focus-visible') || !width) return;
+    position = rail.scrollLeft % width;
+    last = performance.now();
+    frame = requestAnimationFrame(tick);
+  }
+
+  button.hidden = false;
+  button.onclick = () => { paused = !paused; sync(); };
+  rail.onpointerenter = e => { hovering = e.pointerType === 'mouse'; sync(); };
+  rail.onpointerleave = () => { hovering = false; sync(); };
+  rail.addEventListener('touchstart', () => { touching = true; sync(); }, {passive:true});
+  let resume;
+  function afterTouch() {
+    clearTimeout(resume);
+    resume = setTimeout(() => { touching = false; sync(); }, 1600);
+  }
+  rail.addEventListener('touchend', afterTouch);
+  rail.addEventListener('touchcancel', afterTouch);
+  rail.onfocus = rail.onblur = sync;
+  reduced.addEventListener('change', () => { paused = reduced.matches; sync(); });
+  document.addEventListener('visibilitychange', sync);
+  new ResizeObserver(() => { width = list.offsetWidth; sync(); }).observe(list);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(rail);
+  sync();
+}
+initBrandRail();

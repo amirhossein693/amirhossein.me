@@ -385,40 +385,36 @@ nav a[href="#audiya"],#audiya-title { color:var(--accent) }
 }
 
 .brands { margin-block-start:var(--unit) }
-.brands ul {
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:26px 0;
-  margin:0;
-  padding:32px 12px;
-  list-style:none;
-  background:#fff;
-  border-radius:24px;
-  color:#152632;
+.brand-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; border-top:1px solid var(--line); padding-block:22px }
+.brand-heading .rule { border:0; padding:0 }
+.brand-toggle { flex:none; display:grid; place-items:center; width:44px; height:44px; border-radius:50%; color:var(--accent); border:1px solid var(--line) }
+.brand-toggle:hover { background:#1c3039 }
+.brand-toggle[data-paused="true"] .pause,
+.brand-toggle[data-paused="false"] .resume { display:none }
+#brand-rail {
+  display:flex; direction:ltr; overflow-x:auto; scrollbar-width:none;
+  overscroll-behavior-x:contain; padding-block:28px 32px;
+  mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);
+  background:radial-gradient(ellipse at center,#14242b80,transparent 72%);
 }
-.brands li {
-  flex:0 0 20%;
-  display:grid;
-  align-content:start;
-  justify-items:center;
-  gap:12px;
-  font-weight:600;
-  font-size:15px;
-  text-align:center;
+#brand-rail::-webkit-scrollbar { display:none }
+#brand-rail ul { display:flex; flex:none; margin:0; padding:0; list-style:none }
+#brand-rail li {
+  display:grid; justify-items:center; align-items:center;
+  width:clamp(148px,16vw,204px); gap:17px; font-size:15px;
+  color:#c8d4d9; user-select:none;
 }
-.brands img {
-  width:min(78%,112px);
-  height:48px;
-  object-fit:contain;
-  transition:transform .32s ease;
+html[dir=rtl] #brand-rail li { direction:rtl }
+#brand-rail img { object-fit:contain; width:112px; height:50px; pointer-events:none }
+#brand-rail img:not([src$=".svg"]) {
+  filter:grayscale(1) invert(1) contrast(1.35) brightness(1.65);
+  mix-blend-mode:screen;
 }
-.brands img[src$="sazito.png"] { width:min(88%,132px) }
-@media(hover:hover) {
-  .brands li:hover img { transform:translateY(-4px) }
-}
-@media(max-width:820px){
-  .brands li { flex-basis:33.333%; font-size:13px }
-  .brands img { height:40px }
-  .brands ul { padding:24px 6px }
+#brand-rail img[src$="gharar.svg"] { filter:brightness(0) invert(.94) }
+#brand-rail img[src$="newshacast.svg"] { filter:brightness(1.35) }
+#brand-rail img[src$="sazito.png"] { width:128px }
+@media(max-width:600px){
+  #brand-rail { padding-block:18px }
+  #brand-rail img { height:42px; width:98px }
+  #brand-rail li { font-size:14px }
 }
