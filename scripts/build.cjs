@@ -25,7 +25,7 @@ function build() {
   }
   copy('images/aa.svg');
   for (const file of ['css/portfolio.css', 'js/portfolio.js', 'images/me.png',
-    'images/portfolio/90tv.jpeg', 'images/portfolio/bpikids.jpeg', 'images/awards/ux95.jpg']) {
+    'images/portfolio/paynevesht.jpeg', 'images/portfolio/90tv.jpeg', 'images/portfolio/bpikids.jpeg', 'images/awards/ux95.jpg']) {
     copy(file, true);
   }
   for (const page of ['index.html', 'en.html']) {
