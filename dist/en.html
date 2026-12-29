@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Amirhossein Ahmadi | CTO & Co-founder at Sarir</title>
-  <meta name="description" content="I’m Amirhossein Ahmadi, CTO and co-founder of Sarir. Explore my work on Audiya, Sazito’s open-source Phoenix project and the website for Iran’s Navad TV show.">
+  <meta name="description" content="Amirhossein Ahmadi, CTO and co-founder of Sarir and Audiya. I built podcast distribution tools at Audiya and started the Phoenix project at Sazito.">
   <meta name="theme-color" content="#faf9f6">
   <link rel="canonical" href="https://amirhossein693.ir/en.html">
   <link rel="alternate" hreflang="fa" href="https://amirhossein693.ir/">
@@ -12,7 +12,7 @@
   <link rel="alternate" hreflang="x-default" href="https://amirhossein693.ir/">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Amirhossein Ahmadi | CTO & Co-founder at Sarir">
-  <meta property="og:description" content="I’m Amirhossein Ahmadi, CTO and co-founder of Sarir. Explore my work on Audiya, Sazito’s open-source Phoenix project and the website for Iran’s Navad TV show.">
+  <meta property="og:description" content="Amirhossein Ahmadi, CTO and co-founder of Sarir and Audiya. I built podcast distribution tools at Audiya and started the Phoenix project at Sazito.">
   <meta property="og:url" content="https://amirhossein693.ir/en.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://amirhossein693.ir/images/me.97f65806.png">
@@ -31,7 +31,10 @@
     "name": "Amirhossein Ahmadi",
     "alternateName": "امیرحسین احمدی",
     "jobTitle": "CTO and Co-founder",
-    "worksFor": { "@type": "Organization", "name": "Sarir" },
+    "worksFor": [
+      { "@type": "Organization", "name": "Sarir" },
+      { "@type": "Organization", "name": "Audiya", "url": "https://www.audiya.pub/" }
+    ],
     "url": "https://amirhossein693.ir/",
     "image": "https://amirhossein693.ir/images/me.97f65806.png",
     "sameAs": ["https://www.linkedin.com/in/amirhossein693/", "https://github.com/amirhossein693"]
@@ -56,7 +59,7 @@
         <div class="byline" dir="ltr">امیرحسین احمدی</div>
         <h1 id="name">Amirhossein Ahmadi<span class="period" aria-hidden="true"></span></h1>
         <p class="job">CTO & Co-founder at Sarir</p>
-        <p class="statement">I lead engineering at Sarir and write code alongside the team. I also co-founded <a href="#audiya">Audiya</a> with NewshaCast and Tehran Podcast to help podcasters publish their shows and earn from them.</p>
+        <p class="statement">I co-founded <a href="#audiya">Audiya</a> with NewshaCast and Tehran Podcast to help podcasters earn money from ads. I built the publishing dashboard and the system that delivers audio to listeners.</p>
         <div class="connections">
           <a class="primary" href="#contact">Work with me<svg class="i mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
           <a class="network" href="https://www.linkedin.com/in/amirhossein693/" aria-label="LinkedIn"><svg class="brand-icon" width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 2H3.4C2.6 2 2 2.6 2 3.4v17.2c0 .8.6 1.4 1.4 1.4h17.2c.8 0 1.4-.6 1.4-1.4V3.4c0-.8-.6-1.4-1.4-1.4ZM8 19H5V9.5h3ZM6.5 8.2a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 1 1 0 3.5ZM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4V19h-3V9.5h2.9v1.3h.04a3.13 3.13 0 0 1 2.82-1.54c3.04 0 3.54 2 3.54 4.54Z"/></svg></a>
@@ -132,12 +135,12 @@
               <span class="visual-label" dir="ltr">Audiya<span>!</span></span>
             </span>
             <span class="case-name"><span>Audiya</span><span class="expand"><svg class="i plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span></span>
-            <span class="role">Co-founder & technical lead</span>
-            <span class="lead">I led the technical work on Audiya so NewshaCast and Tehran Podcast could run a single ad campaign across both of their podcast networks.</span>
+            <span class="role">CTO &amp; Co-founder at Audiya</span>
+            <span class="lead">Podcasters publish each episode once. I designed separate audio delivery routes for listeners in Iran and abroad, both using the same RSS feed URL.</span>
           </summary>
           <div class="story">
-            <p>Each host reached a different slice of the Persian podcast audience. Running a joint campaign meant splitting an order across hosts and reporting ad plays back to the buyer.</p>
-            <p>We used an API to exchange ad playback figures with hosts. We also built a dashboard where podcasters can publish episodes and see their performance across platforms.</p>
+            <p>When a podcaster asks “How many downloads did I get yesterday?” both dashboards need to agree on when yesterday ended. I aligned daily reports in Audiya and Audiya Creators to Tehran time and kept the current day’s figures provisional.</p>
+            <p>In one podcast app, the opening ad played but the episode never started. I re-encoded the ad and episode as one continuous track. That took more processing power, so I limited how many tracks could be processed at once.</p>
             <div class="sources"><a class="link" href="https://www.audiya.pub/about" target="_blank" rel="noopener noreferrer">How Audiya started</a>
               <a class="link" href="https://www.audiya.pub/" target="_blank" rel="noopener noreferrer">Visit Audiya</a></div>
           </div>
