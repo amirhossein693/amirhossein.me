@@ -64,7 +64,7 @@ for (const [file, route] of [['index.html', ''], ['en.html', 'en.html']]) {
     checkAsset(new URL(image).pathname);
   }
   const previews = [...html.matchAll(/src="(images\/thumb\/[^"]+)"/g)];
-  assert.equal(previews.length, 9);
+  assert.equal(previews.length, 10);
   const total = previews.reduce((sum, [, name]) => sum + fs.statSync(path.join(root, name)).size, 0);
   assert(total < 512 * 1024, 'Project thumbnails exceed 512 KiB');
   console.log(file, total, 'bytes of project thumbnails');

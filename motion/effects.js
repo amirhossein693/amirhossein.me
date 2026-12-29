@@ -5,7 +5,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 function enter(el){
   if(!reduced.matches) animate(el,{opacity:[0,1],transform:['translateY(18px) scale(.98)','translateY(0) scale(1)']},{duration:.38,ease:[.22,1,.36,1]})
 }
-inView('.case',el=>{enter(el)})
+inView('#audiya-engineering',el=>{enter(el)})
 for(const el of document.querySelectorAll('.roles')){
   el.addEventListener('toggle',()=>{if(el.open&&!reduced.matches) animate(el.querySelectorAll('div'),{opacity:[0,1],x:[document.dir==='rtl'?12:-12,0]},{duration:.3,delay:i=>i*.04})})
 }
@@ -83,7 +83,7 @@ document.addEventListener('projectopen',({target:panel})=>{
   })
 })
 
-// Use independent depths for the photo, the two orbits and the previews.
+// Use independent depths for the photo, the two orbits and the featured Audiya section.
 // Only active viewport items participate in a scroll frame.
 const previews=new Set()
 let pending=false
@@ -95,7 +95,7 @@ function depth(){
   for(const [el,box] of measured){
     const progress=Math.max(-1,Math.min(1,(h-2*box.top-box.height)/(h+box.height)))
     const mobile=innerWidth<=820
-    const range=el.id==='audiya' ? (mobile?33:82) : (mobile?26:46)
+    const range=mobile?33:82
     const delta=el===hero
       ? Math.min(scrollY*.32,box.height*.24)
       : Math.max(-1,Math.min(1,progress*1.55))*range
@@ -114,7 +114,7 @@ const observer=new IntersectionObserver(entries=>{
 },{rootMargin:'90px'})
 observer.observe(hero)
 observer.observe(document.querySelector('#audiya'))
-for(const card of document.querySelectorAll('.cases .case'))observer.observe(card)
+
 window.addEventListener('scroll',schedule,{passive:true})
 window.addEventListener('resize',schedule)
 reduced.addEventListener('change',schedule)

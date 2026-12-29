@@ -334,18 +334,10 @@ dialog:is([data-project=phoenix],[data-project=gharar]) img { object-fit:contain
     translate:0 calc(var(--depth,0px) * .8);
   }
   .feature-top > div { translate:0 calc(var(--depth,0px) * -.34) }
-  .cases .case:nth-child(odd) { translate:0 calc(var(--depth,0px) * -.47) }
-  .cases .case:nth-child(even) { translate:0 calc(var(--depth,0px) * .47) }
-  .cases :is(#paynevesht,#bpikids,[id="90tv"]) .visual img {
-    translate:0 calc(var(--depth,0px) - 46px);
-  }
-  .cases :is(#gharar,#phoenix) .visual img { translate:0 calc(var(--depth,0px) * .4) }
   dialog[open]::backdrop { animation:veil-in .3s ease-out }
   @keyframes veil-in { from { opacity:0 } to { opacity:1 } }
 }
 @media(prefers-reduced-motion:no-preference) and (max-width:820px) {
-  .cases .case:nth-child(n) { translate:none }
-  .cases .case .visual { translate:0 calc(var(--depth,0px) * .48) }
   .feature-top .visual { translate:0 calc(var(--depth,0px) * .64) }
   .feature-top > div { translate:none }
 }
@@ -421,7 +413,7 @@ nav a[href="#audiya"],#audiya-title { color:var(--accent) }
   object-fit:contain;
   transition:transform .32s ease;
 }
-.brands img[src$="audiya.jpg"] { object-fit:scale-down; border-radius:8px }
+.brands img[src$="sazito.png"] { width:min(88%,132px) }
 @media(hover:hover) {
   .brands li:hover img { transform:translateY(-4px) }
 }
