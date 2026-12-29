@@ -1,0 +1,16 @@
+# Amirhossein Ahmadi | امیرحسین احمدی
+
+> CTO and co-founder of Audiya. I build podcast publishing, delivery and advertising infrastructure at NewshaCast UG.
+
+## Portfolio
+
+- [معرفی و سوابق کاری به فارسی](https://amirhossein693.ir/): معرفی امیرحسین احمدی، مدیر فنی و هم‌بنیان‌گذار آدیا
+- [English profile](https://amirhossein693.ir/en.html): Selected work, career history and contact details.
+- [Audiya engineering](https://amirhossein693.ir/en.html#audiya): RSS routing, podcast hosting and pre-roll advertising.
+
+## Projects
+
+- [Audiya](https://www.audiya.pub/introduce): Podcast hosting and monetization.
+- [NewshaCast](https://newshacast.com/): Podcast network.
+- [Sarir](https://sarir-platform.com/): Site builder for publishers and podcast networks.
+- [GitHub](https://github.com/amirhossein693): Public code.

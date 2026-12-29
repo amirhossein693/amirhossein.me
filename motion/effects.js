@@ -30,7 +30,7 @@ const layers=[0,1].map(index=>{
   return canvas.getContext('2d')
 })
 new ResizeObserver(()=>{
-  for(const {canvas} of layers)canvas.width=canvas.height=Math.ceil(canvas.clientWidth*Math.min(2,devicePixelRatio))
+  for(const {canvas} of layers)canvas.width=canvas.height=Math.ceil(canvas.clientWidth*Math.min(1.5,devicePixelRatio))
 }).observe(hero)
 let dx=0,dy=0,x=0,y=0,last=0,frame,visible=false
 document.querySelector('.intro').addEventListener('pointermove',e=>{
@@ -39,7 +39,7 @@ document.querySelector('.intro').addEventListener('pointermove',e=>{
 })
 function render(now){
   frame=requestAnimationFrame(render)
-  if(now-last<32)return
+  if(now-last<33)return
   last=now
   const t=now*.00055,size=layers[0].canvas.width
   x+=(dx-x)*.065;y+=(dy-y)*.065
@@ -62,11 +62,13 @@ function render(now){
 }
 function sync(){
   cancelAnimationFrame(frame)
-  if(visible&&!document.hidden&&!reduced.matches)frame=requestAnimationFrame(render)
+  if(visible&&!document.hidden&&!reduced.matches&&!document.querySelector("dialog[open]"))frame=requestAnimationFrame(render)
 }
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(hero)
 reduced.addEventListener('change',sync)
 document.addEventListener('visibilitychange',sync)
+document.addEventListener('projectopen',sync)
+document.addEventListener('close',sync,true)
 
 // Keep the heading and close control available while the story arrives.
 document.addEventListener('projectopen',({target:panel})=>{
@@ -92,7 +94,11 @@ function depth(){
   const measured=[...previews].map(el=>[el,el.getBoundingClientRect()])
   for(const [el,box] of measured){
     const progress=Math.max(-1,Math.min(1,(h-2*box.top-box.height)/(h+box.height)))
-    const delta=el===hero?Math.min(scrollY*.115,box.height*.19):progress*Math.min(14,box.height*.046)
+    const mobile=innerWidth<=820
+    const range=el.id==='audiya' ? (mobile?33:82) : (mobile?26:46)
+    const delta=el===hero
+      ? Math.min(scrollY*.32,box.height*.24)
+      : Math.max(-1,Math.min(1,progress*1.55))*range
     el.style.setProperty('--depth',delta.toFixed(2)+'px')
   }
 }
@@ -107,7 +113,8 @@ const observer=new IntersectionObserver(entries=>{
   schedule()
 },{rootMargin:'90px'})
 observer.observe(hero)
-for(const preview of document.querySelectorAll('.case .visual'))observer.observe(preview)
+observer.observe(document.querySelector('#audiya'))
+for(const card of document.querySelectorAll('.cases .case'))observer.observe(card)
 window.addEventListener('scroll',schedule,{passive:true})
 window.addEventListener('resize',schedule)
 reduced.addEventListener('change',schedule)

@@ -27,7 +27,10 @@ function checkPage(page, lang, dir, other) {
     assert(ids.includes(id), 'Missing label ' + id);
   }
 
-  const profile = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(schema['@type'], 'ProfilePage');
+  assert.equal(schema.inLanguage, lang);
+  const profile = schema.mainEntity;
   assert.equal(profile['@type'], 'Person');
   checkAsset(new URL(profile.image).pathname);
   const css = html.match(/href="(css\/portfolio\.[a-f0-9]{8}\.css)"/)[1];
@@ -44,3 +47,25 @@ assert.deepEqual(
 );
 for (const icon of JSON.parse(read('manifest.json')).icons) checkAsset(icon.src);
 console.log('Both locales, navigation, metadata and local assets are valid.');
+
+const origin = 'https://amirhossein693.ir/';
+const sitemap = read('sitemap.xml');
+assert(read('robots.txt').includes('Sitemap: ' + origin + 'sitemap.xml'));
+assert(read('llms.txt').includes(origin + 'en.html'));
+for (const [file, route] of [['index.html', ''], ['en.html', 'en.html']]) {
+  const html = read(file);
+  const url = origin + route;
+  assert(sitemap.includes('<loc>' + url + '</loc>'));
+  assert(html.includes('rel="canonical" href="' + url + '"'));
+  assert(html.includes('property="og:url" content="' + url + '"'));
+  for (const key of ['og:image', 'twitter:image']) {
+    const image = html.match(new RegExp('(?:name|property)="' + key + '" content="([^"]+)"'))[1];
+    assert(image.startsWith(origin));
+    checkAsset(new URL(image).pathname);
+  }
+  const previews = [...html.matchAll(/src="(images\/thumb\/[^"]+)"/g)];
+  assert.equal(previews.length, 9);
+  const total = previews.reduce((sum, [, name]) => sum + fs.statSync(path.join(root, name)).size, 0);
+  assert(total < 512 * 1024, 'Project thumbnails exceed 512 KiB');
+  console.log(file, total, 'bytes of project thumbnails');
+}

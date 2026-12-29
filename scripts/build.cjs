@@ -18,12 +18,14 @@ function build() {
   }
 
   for (const file of fs.readdirSync(src)) {
-    if (/\.(xml|json|ico)$/.test(file) || /^google\w+\.html$/.test(file)) copy(file);
+    if (/\.(xml|json|ico|txt)$/.test(file) || /^google\w+\.html$/.test(file)) copy(file);
   }
   for (const dir of ['fonts/vazirmatn', 'images/icons']) {
     fs.cpSync(path.join(src, dir), path.join(out, dir), { recursive: true });
   }
 
+  copy('images/share.jpg');
+  for (const name of fs.readdirSync(path.join(src, 'images/thumb'))) copy('images/thumb/' + name, true);
   for (const file of ['css/portfolio.css', 'js/portfolio.js', 'js/effects.js', 'images/portrait.webp',
     'images/portfolio/90tv.jpeg',
     'images/portfolio/audiya-home.jpg',
