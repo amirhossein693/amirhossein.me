@@ -7,7 +7,8 @@
   "license": "MIT",
   "scripts": {
     "serve": "grunt serve",
-    "build": "grunt build"
+    "build": "node scripts/build.cjs",
+    "test": "node scripts/build.cjs && node scripts/check.cjs"
   },
   "devDependencies": {
     "grunt": "~0.4.5",
