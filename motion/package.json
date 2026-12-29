@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "esbuild": "^0.25.10",
+    "framer-motion": "^12.23.24",
+    "three": "^0.180.0"
+  },
+  "scripts": {
+    "build": "esbuild effects.js --bundle --minify --outfile=../src/js/effects.js"
+  }
+}

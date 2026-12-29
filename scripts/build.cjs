@@ -24,15 +24,15 @@ function build() {
     fs.cpSync(path.join(src, dir), path.join(out, dir), { recursive: true });
   }
 
-  for (const file of ['css/portfolio.css', 'js/portfolio.js', 'images/me.png',
+  for (const file of ['css/portfolio.css', 'js/portfolio.js', 'js/effects.js', 'images/me.png',
     'images/portfolio/90tv.jpeg',
-    'images/portfolio/audiya.jpeg',
+    'images/portfolio/audiya-home.jpg',
     'images/portfolio/bpikids.jpeg',
     'images/portfolio/gharar.png',
     'images/portfolio/mianbook.jpg',
     'images/portfolio/paynevesht.jpeg',
     'images/portfolio/phoenix.png',
-    'images/portfolio/sarir.jpg', 'images/awards/ux95.jpg']) {
+    'images/portfolio/sarir-home.jpg', 'images/portfolio/newshacast-home.jpg', 'images/awards/ux95.jpg']) {
     copy(file, true);
   }
   for (const page of ['index.html', 'en.html']) {

@@ -23,21 +23,43 @@ function initContact() {
 }
 
 function initCases() {
-  const language = document.querySelector('.language');
-  const destination = language.getAttribute('href');
-  function reveal(hash) {
-    const item = document.getElementById(hash.slice(1));
-    const panel = item?.classList.contains('case') && item.querySelector('details');
-    if (panel) panel.open = true;
-    language.setAttribute('href', destination + (panel ? hash : ''));
+  if (!window.HTMLDialogElement) return;
+  const dialog = document.createElement('dialog');
+  dialog.setAttribute('aria-labelledby','project-title');
+  dialog.innerHTML = '<header><h2 id="project-title"></h2><button autofocus type="button">×</button></header><div class="reader"></div>';
+  document.body.append(dialog);
+  const reader = dialog.querySelector('.reader');
+  const close = dialog.querySelector('button');
+  close.setAttribute('aria-label',fa ? 'بستن' : 'Close');
+  close.onclick = () => dialog.close();
+  dialog.onclick = event => {
+    if (event.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if(event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+  };
+  function show(card) {
+    if (!card?.classList.contains('case')) return;
+    dialog.querySelector('h2').textContent = card.querySelector('.case-name span').textContent;
+    reader.replaceChildren(...Array.from(card.querySelectorAll('.visual,.role,.lead,.story'), n => n.cloneNode(true)));
+    dialog.dataset.project = card.id;
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    dialog.dispatchEvent(new CustomEvent('projectopen',{bubbles:true}));
   }
-  // A repeated link should reopen a collapsed project even without a hashchange.
-  for (const link of document.querySelectorAll('.statement a[href^="#"]')) {
-    link.addEventListener('click', () => reveal(link.hash));
+  for (const card of document.querySelectorAll('.case')) {
+    const trigger = card.querySelector('summary');
+    trigger.setAttribute('aria-haspopup','dialog');
+    trigger.onclick = event => {event.preventDefault(); show(card)};
   }
-  window.addEventListener('hashchange', () => reveal(location.hash));
-  reveal(location.hash);
+  for (const a of document.querySelectorAll('.statement a[href^="#"]')) {
+    a.onclick = e => {e.preventDefault(); show(document.getElementById(a.hash.slice(1)))};
+  }
+  const reveal = () => show(document.getElementById(location.hash.slice(1)));
+  window.addEventListener('hashchange',reveal);
+  dialog.onclose = () => {
+    if(location.hash.slice(1) === dialog.dataset.project) history.replaceState(null,'',location.pathname+location.search);
+  };
+  reveal();
 }
-
 initContact();
 initCases();

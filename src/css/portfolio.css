@@ -186,9 +186,8 @@ html[lang=en] body { background-position: right top; background-image: radial-gr
 .cases { gap: 28px }
 .case { background:#111b24; border:1px solid #24323d; border-radius:24px; padding:clamp(16px,2vw,28px); transition:border-color .2s }
 .case:has(details[open]),.case:hover { border-color:#567466 }
-.visual { border-radius:15px; background:#fff; aspect-ratio:1.9 }
+.visual { border-radius:15px; background:#fff; aspect-ratio:1.735 }
 .visual img { width:100%; height:100%; object-fit:cover; object-position:top }
-#audiya img { object-position:center; scale:1.32 }
 #gharar .visual { background:#f0ede2 }
 #phoenix .visual { background:radial-gradient(ellipse at center,#48303a,#211f2a) }
 :is(#gharar,#phoenix) img { object-fit:contain; padding:3% }
@@ -212,7 +211,7 @@ footer { background:#12242b; color:var(--ink) }
 @media (hover:hover) {
   nav a:hover, .network:hover, .language:hover, .link:hover, .statement a:hover { color: #c1fa88 }
   .primary:hover, .copy:hover, summary:hover .expand { color: var(--paper); background: var(--accent); border-color: var(--accent) }
-  summary:hover .visual > *:first-child { transform: scale(1.045) }
+  summary:hover .visual > *:first-child { transform: scale(1.018) }
   footer :is(.link,.back,.address a):hover { color: #c1fa88 }
 }
 @media (max-width: 920px) {
@@ -293,3 +292,33 @@ footer { background:#12242b; color:var(--ink) }
   footer p { color: var(--ink) }
   .address a { font-size: 16px }
 }
+.orbit { position:absolute; pointer-events:none; width:144%; height:144%; left:-22%; top:-22% }
+.intro { isolation:isolate }
+body { overflow-x:clip }
+.cases { align-items:stretch }
+.case details,.case summary { height:100% }
+.case .visual { aspect-ratio:1728/996 }
+html { scrollbar-gutter:stable }
+html:has(dialog[open]) { overflow:hidden }
+dialog {
+  width:min(680px,94vw); max-width:96vw; max-height:88dvh; padding:0;
+  background:#101b24; color:var(--ink); border:1px solid #384c58;
+  border-radius:24px; overscroll-behavior:contain; box-shadow:0 32px 120px #0009
+}
+dialog::backdrop { background:#030910ca; backdrop-filter:blur(9px) }
+dialog header { position:sticky; top:0; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 5%; background:#101b24fa }
+dialog h2 { font-size:clamp(20px,4vw,26px); line-height:1.45 }
+dialog button { flex:none; background:#253642; border-radius:50%; width:44px; height:44px; font:28px/1 sans-serif }
+dialog button:hover { color:var(--paper); background:var(--accent) }
+.reader { padding:0 5% 5% }
+.reader .role { color:var(--accent); margin-block:18px 10px }
+.reader .visual { aspect-ratio:1728/996 }
+dialog[data-project=phoenix] .visual { background:#281f2a }
+dialog:is([data-project=phoenix],[data-project=gharar]) img { object-fit:contain }
+@media(min-width:721px){
+  .case:last-child:nth-child(odd) { grid-column:1/-1 }
+  .case:last-child:nth-child(odd) summary { display:grid; grid-template-columns:45% 1fr; column-gap:4%; align-content:center }
+  .case:last-child:nth-child(odd) .visual { grid-row:1/4; align-self:center }
+  .case:last-child:nth-child(odd) .case-name { align-self:end; margin-top:0 }
+}
+@media(prefers-reduced-motion:reduce){.orbit { display:none }}
