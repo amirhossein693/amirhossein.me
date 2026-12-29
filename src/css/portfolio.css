@@ -395,7 +395,7 @@ nav a[href="#audiya"],#audiya-title { color:var(--accent) }
   display:flex; direction:ltr; overflow-x:auto; scrollbar-width:none;
   overscroll-behavior-x:contain; padding-block:28px 32px;
   mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);
-  background:radial-gradient(ellipse at center,#14242b80,transparent 72%);
+  background:radial-gradient(ellipse at center,#14242b80,transparent 72%),var(--paper);
 }
 #brand-rail::-webkit-scrollbar { display:none }
 #brand-rail ul { display:flex; flex:none; margin:0; padding:0; list-style:none }
