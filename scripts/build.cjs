@@ -24,7 +24,7 @@ function build() {
     fs.cpSync(path.join(src, dir), path.join(out, dir), { recursive: true });
   }
 
-  for (const file of ['css/portfolio.css', 'js/portfolio.js', 'js/effects.js', 'images/me.png',
+  for (const file of ['css/portfolio.css', 'js/portfolio.js', 'js/effects.js', 'images/portrait.webp',
     'images/portfolio/90tv.jpeg',
     'images/portfolio/audiya-home.jpg',
     'images/portfolio/bpikids.jpeg',

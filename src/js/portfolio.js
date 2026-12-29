@@ -41,6 +41,7 @@ function initCases() {
     if (!card?.classList.contains('case')) return;
     dialog.querySelector('h2').textContent = card.querySelector('.case-name span').textContent;
     reader.replaceChildren(...Array.from(card.querySelectorAll('.visual,.role,.lead,.story'), n => n.cloneNode(true)));
+    reader.querySelector(".visual").style.removeProperty("--depth");
     dialog.dataset.project = card.id;
     dialog.showModal();
     dialog.scrollTop = 0;

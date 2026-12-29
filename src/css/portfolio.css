@@ -322,3 +322,23 @@ dialog:is([data-project=phoenix],[data-project=gharar]) img { object-fit:contain
   .case:last-child:nth-child(odd) .case-name { align-self:end; margin-top:0 }
 }
 @media(prefers-reduced-motion:reduce){.orbit { display:none }}
+
+.portrait img { filter:none }
+.reader > * { transform-origin:center top }
+@media(prefers-reduced-motion:no-preference) {
+  .portrait img { translate:0 var(--depth,0px) }
+  .portrait:before { translate:0 calc(var(--depth,0px) * .38) }
+  .orbit:first-child { translate:0 calc(var(--depth,0px) * -.35) }
+  .orbit:last-child { translate:0 calc(var(--depth,0px) * 1.35) }
+  .case .visual { translate:0 calc(var(--depth,0px) * .46) }
+  .case .visual img { translate:0 var(--depth,0px); scale:1.105 }
+  .case:is(#paynevesht,#bpikids,[id="90tv"]) .visual img {
+    translate:0 calc(var(--depth,0px) - 14px); scale:1;
+  }
+  dialog[open]::backdrop { animation:veil-in .3s ease-out }
+  @keyframes veil-in { from { opacity:0 } to { opacity:1 } }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .case:is(#audiya,#sarir,#newshacast,#mianbook) .visual { translate:0 calc(var(--depth,0px) * .85) }
+  .case:is(#audiya,#sarir,#newshacast,#mianbook) .visual img { translate:none; scale:1 }
+}

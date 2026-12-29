@@ -5,7 +5,6 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 function enter(el){
   if(!reduced.matches) animate(el,{opacity:[0,1],transform:['translateY(18px) scale(.98)','translateY(0) scale(1)']},{duration:.38,ease:[.22,1,.36,1]})
 }
-document.addEventListener('projectopen',e=>enter(e.target))
 inView('.case',el=>{enter(el)})
 for(const el of document.querySelectorAll('.roles')){
   el.addEventListener('toggle',()=>{if(el.open&&!reduced.matches) animate(el.querySelectorAll('div'),{opacity:[0,1],x:[document.dir==='rtl'?12:-12,0]},{duration:.3,delay:i=>i*.04})})
@@ -68,3 +67,51 @@ function sync(){
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(hero)
 reduced.addEventListener('change',sync)
 document.addEventListener('visibilitychange',sync)
+
+// Keep the heading and close control available while the story arrives.
+document.addEventListener('projectopen',({target:panel})=>{
+  if(reduced.matches)return
+  const ease=[.2,.82,.22,1]
+  animate(panel,{opacity:[0,1],transform:['translateY(24px) scale(.94)','translateY(0) scale(1)']},{duration:.32,ease})
+  const parts=panel.querySelectorAll('.reader > *')
+  parts.forEach((part,i)=>{
+    part.style.opacity='0'
+    animate(part,{opacity:[0,1],transform:['translateY(14px) scale(.95)','translateY(0) scale(1)']},
+      {delay:.12+.055*i,duration:.46,ease})
+  })
+})
+
+// Use independent depths for the photo, the two orbits and the previews.
+// Only active viewport items participate in a scroll frame.
+const previews=new Set()
+let pending=false
+function depth(){
+  pending=false
+  if(reduced.matches)return
+  const h=innerHeight
+  const measured=[...previews].map(el=>[el,el.getBoundingClientRect()])
+  for(const [el,box] of measured){
+    const progress=Math.max(-1,Math.min(1,(h-2*box.top-box.height)/(h+box.height)))
+    const delta=el===hero?Math.min(scrollY*.115,box.height*.19):progress*Math.min(14,box.height*.046)
+    el.style.setProperty('--depth',delta.toFixed(2)+'px')
+  }
+}
+function schedule(){
+  if(!pending&&!reduced.matches){pending=true;requestAnimationFrame(depth)}
+}
+const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+    if(entry.isIntersecting)previews.add(entry.target)
+    else previews.delete(entry.target)
+  }
+  schedule()
+},{rootMargin:'90px'})
+observer.observe(hero)
+for(const preview of document.querySelectorAll('.case .visual'))observer.observe(preview)
+window.addEventListener('scroll',schedule,{passive:true})
+window.addEventListener('resize',schedule)
+reduced.addEventListener('change',schedule)
+if(!reduced.matches){
+  animate('.bio > *',{opacity:[0,1],y:[16,0]},{duration:.53,delay:i=>.06*i,ease:[.22,1,.36,1]})
+  animate(hero,{opacity:[0,1],scale:[.92,1]},{duration:.78,ease:[.22,1,.36,1]})
+}
