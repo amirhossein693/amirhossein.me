@@ -136,14 +136,15 @@
       <div class="cases">
       <article class="case" id="gharar"><details><summary><span class="visual"><img loading="lazy" alt="" decoding="async" src="images/thumb/gharar.4c7b0703.webp"></span>
 <span class="case-name"><span>Gharar</span><span class="expand"><svg class="i plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span></span>
-            <span class="role">Full-stack development for a counseling and psychotherapy practice</span>
-            <span class="lead">I built and launched Gharar’s website and content dashboard. I’m now developing its intake and referral system.</span>
+            <span class="role">Designing and building a care management system for a psychotherapy practice</span>
+            <span class="lead">I designed, built and launched Gharar’s website and content management system. I then took on development of a custom platform for intake, referrals, scheduling and case management.</span>
           </summary>
           <div class="story" style="max-width:46rem">
-            <p>The team can update service pages, therapist profiles and blog posts from the dashboard.</p>
-            <p>In the staging version of the CRM, I built a workflow that tracks individual care from intake and assessment through referral to the first session. Each step identifies who is responsible and what comes next.</p>
-            <p>I separated staging deployments from public website releases so the team can test the workflow before it goes live. The CRM is still in testing.</p>
-            <div class="toolkit"><strong>Technologies and tools</strong><ul dir="ltr"><li>Next.js</li><li>TypeScript</li><li>Prisma</li><li>PostgreSQL</li><li>Redis</li><li>Docker</li></ul></div><div class="sources"><a class="link" href="https://ghararteam.online/" target="_blank" rel="noopener noreferrer">Visit Gharar</a></div>
+            <p>The challenge was to track each case as it moved through several stages of care. Responsibilities and access permissions change along the way.</p>
+            <p>I modeled the individual therapy workflow as a transactional state machine. At each stage, the system determines the case status, who is responsible for follow-up and which actions are allowed.</p>
+            <p>I focused on data integrity, concurrent updates, access based on case assignments and an audit trail of changes.</p>
+            <p>The website and content management system are live. The care management platform is in pilot testing on a staging environment.</p>
+            <div class="toolkit"><strong>Technologies</strong><ul dir="ltr"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Prisma</li><li>Redis</li><li>Temporal</li><li>Docker</li></ul><div style="margin-block-start:18px"><strong>Architecture and engineering patterns</strong><ul dir="ltr"><li>State Machine</li><li>Transactional Outbox</li><li>Optimistic Locking</li><li>Audit Trail</li><li>Idempotency</li></ul></div></div><div class="sources"><a class="link" href="https://ghararteam.online/" target="_blank" rel="noopener noreferrer">Visit Gharar</a></div>
           </div>
         </details>
       </article>
