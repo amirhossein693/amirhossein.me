@@ -52,6 +52,25 @@ function initCases() {
     trigger.setAttribute('aria-haspopup','dialog');
     trigger.onclick = event => {event.preventDefault(); show(card)};
   }
+  for (const link of document.querySelectorAll('.mini-project')) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const title = link.querySelector('strong').textContent;
+      const description = link.querySelector('span').textContent;
+      const image = new Image();
+      image.className = 'full-project';
+      image.alt = title + ' — ' + description;
+      image.src = link.href;
+      dialog.querySelector('h2').textContent = title;
+      dialog.dataset.project = 'more';
+      reader.replaceChildren(image);
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      dialog.dispatchEvent(new CustomEvent('projectopen', {bubbles:true}));
+    });
+  }
   const reveal = () => show(document.getElementById(location.hash.slice(1)));
   window.addEventListener('hashchange',reveal);
   dialog.onclose = () => {

@@ -418,3 +418,32 @@ html[dir=rtl] #brand-rail li { direction:rtl }
   border-radius:12px;
   background-color:#e3e6e9;
 }
+
+#other-work { margin-block-start:clamp(38px,5vw,68px) }
+#more-title { margin-bottom:22px; font-size:clamp(21px,2vw,26px) }
+.more-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px }
+.mini-project {
+  display:flex; flex-direction:column; padding:12px 12px 16px;
+  background:#101a22; border:1px solid var(--line); border-radius:16px;
+  transition:border-color .2s ease;
+}
+.mini-project img {
+  width:100%; aspect-ratio:1.9; object-fit:cover; object-position:top;
+  background:#18232c; border-radius:9px; margin-bottom:12px;
+}
+.mini-project strong { display:block; font-size:17px; line-height:1.6 }
+.mini-project strong::after { content:'↗'; float:inline-end; color:var(--accent); font-weight:400 }
+[dir=rtl] .mini-project strong::after { content:'↖' }
+.mini-project span { color:var(--soft); font-size:14px; line-height:1.65 }
+.mini-project:is(:hover,:focus-visible) { border-color:var(--accent) }
+dialog[data-project="more"] { width:min(880px,94vw) }
+.reader .full-project { width:100%; height:auto; border-radius:10px }
+@media(max-width:850px) {
+  .more-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+  .mini-project { padding:8px 8px 12px }
+  .mini-project strong { font-size:15px }
+  .mini-project span { font-size:13px }
+}
+@media(max-width:360px) {
+  .more-grid { grid-template-columns:1fr }
+}

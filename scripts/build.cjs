@@ -20,7 +20,7 @@ function build() {
   for (const file of fs.readdirSync(src)) {
     if (/\.(xml|json|ico|txt)$/.test(file) || /^google\w+\.html$/.test(file)) copy(file);
   }
-  for (const dir of ['fonts/vazirmatn', 'images/icons', 'images/brands']) {
+  for (const dir of ['fonts/vazirmatn', 'images/icons', 'images/brands', 'images/more']) {
     fs.cpSync(path.join(src, dir), path.join(out, dir), { recursive: true });
   }
 

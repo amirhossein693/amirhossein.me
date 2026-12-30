@@ -69,3 +69,10 @@ for (const [file, route] of [['index.html', ''], ['en.html', 'en.html']]) {
   assert(total < 512 * 1024, 'Project thumbnails exceed 512 KiB');
   console.log(file, total, 'bytes of project thumbnails');
 }
+for (const page of ['index.html', 'en.html']) {
+  const html = read(page);
+  const items = [...html.matchAll(/class="mini-project" href="(images\/more\/[^"]+)"/g)];
+  assert.equal(new Set(items.map(match => match[1])).size, 15);
+  assert(html.indexOf('id="other-work"') > html.indexOf('id="gharar"'));
+  assert(html.indexOf('id="other-work"') < html.indexOf('id="brands-title"'));
+}
