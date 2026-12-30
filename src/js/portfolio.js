@@ -77,7 +77,8 @@ function initCases() {
       image.src = link.href;
       dialog.querySelector('h2').textContent = title;
       dialog.dataset.project = 'more';
-      reader.replaceChildren(image);
+      const content = link.nextElementSibling.content.cloneNode(true);
+      reader.replaceChildren(content, image);
       dialog.showModal();
       dialog.scrollTop = 0;
       dialog.dispatchEvent(new CustomEvent('projectopen', {bubbles:true}));

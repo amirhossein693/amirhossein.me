@@ -460,3 +460,8 @@ html[lang=en] #focus p { line-height:1.7 }
 .address [hidden] { display:none }
 .reveal-email { font-size:18px; border-bottom:1px solid var(--accent); padding-block:6px }
 .reveal-email:hover { color:var(--accent) }
+
+.toolkit { margin-block:22px; color:var(--ink); font-size:16px }
+.toolkit ul { display:flex; flex-wrap:wrap; gap:7px; padding:0; margin:10px 0 0; list-style:none }
+[dir=rtl] .toolkit ul { justify-content:flex-end }
+.toolkit li { padding:4px 11px; border:1px solid #385051; background:#192b31; border-radius:9px; color:#d5eadf; font-weight:500; line-height:1.6; font-size:14px }
