@@ -92,7 +92,7 @@ h1 {
 }
 .job { font-size: clamp(21px, 2.1vw, 29px); line-height: 1.6; font-weight: 650 }
 .statement { font-size: clamp(17px, 1.45vw, 20px); line-height: 1.95; margin-block-start: 18px; max-width: 29em; color: #c0cdd6; text-wrap: pretty }
-.statement a { color: var(--ink); font-weight: 650; text-decoration: underline 2px var(--accent); text-underline-offset: .24em }
+.statement a, #focus a { color: var(--ink); font-weight: 650; text-decoration: underline 2px var(--accent); text-underline-offset: .24em }
 .connections { display: flex; align-items: center; gap: 5px; margin-block-start: 32px }
 .primary {
   padding: 12px 23px;
