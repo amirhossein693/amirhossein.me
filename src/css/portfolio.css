@@ -188,8 +188,7 @@ html[lang=en] body { background-position: right top; background-image: radial-gr
 .visual { border-radius:15px; background:#fff; aspect-ratio:1.735 }
 .visual img { width:100%; height:100%; object-fit:cover; object-position:top }
 #gharar .visual { background:#f0ede2 }
-#phoenix .visual { background:radial-gradient(ellipse at center,#48303a,#211f2a) }
-:is(#gharar,#phoenix) img { object-fit:contain; padding:3% }
+#gharar img { object-fit:contain; padding:3% }
 .story { border:0; padding-bottom:0 }
 .roles { margin-top:10px; font-size:.9rem }
 .roles summary { display:flex; align-items:center; gap:10px; min-height:44px }
@@ -310,8 +309,7 @@ dialog button:hover { color:var(--paper); background:var(--accent) }
 .reader { padding:0 5% 5% }
 .reader .role { color:var(--accent); margin-block:18px 10px }
 .reader .visual { aspect-ratio:1728/996 }
-dialog[data-project=phoenix] .visual { background:#281f2a }
-dialog:is([data-project=phoenix],[data-project=gharar]) img { object-fit:contain }
+dialog[data-project=gharar] img { object-fit:contain }
 @media(min-width:721px){
   .case:last-child:nth-child(odd) { grid-column:1/-1 }
   .case:last-child:nth-child(odd) summary { display:grid; grid-template-columns:45% 1fr; column-gap:4%; align-content:center }
