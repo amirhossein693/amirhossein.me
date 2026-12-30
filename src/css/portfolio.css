@@ -159,7 +159,6 @@ h3 { font-size: 21px; line-height: 1.55; font-weight: 730 }
 .award { display: flex; align-items: center; gap: 20px; border-block-start: 1px solid var(--line); padding-block: 24px 16px }
 .award img { width: 74px; height: 74px; border-radius: 5px; flex: none }
 .award p { margin-block-start: 5px }
-.archive { display: flex; align-items: center; justify-content: end }
 footer { background: var(--ink); color: var(--paper); padding-block: var(--unit) 20px }
 footer h2 { font-size: clamp(28px,4.2vw,55px); line-height: 1.4; margin-block-end: 12px; font-weight: 800; text-wrap: balance }
 footer p { color: #d4d4ca; max-width: 38em; text-wrap: pretty }
@@ -249,8 +248,6 @@ footer { background:#12242b; color:var(--ink) }
   .award { align-items: start; gap: 12px }
   .award img { width: 54px; height: 54px }
   .award h3 { font-size: 18px }
-  .archive .link { font-size: 14px }
-  .archive { justify-content: start }
   footer p { font-size: 16px }
 }
 @media (max-width: 510px) {
@@ -277,7 +274,7 @@ footer { background:#12242b; color:var(--ink) }
 @media print {
   :root { background: white; font-size: 12px; --edge: 0px; --unit: 20px }
   .masthead, .connections, 
-  .rule .i, .expand, .back, .copy, .archive { display: none !important }
+  .rule .i, .expand, .back, .copy { display: none !important }
   .intro { grid-template-columns: 1fr 4cm; padding-top: 0 }
   h1, html[lang=en] h1 { font-size: 28px }
   .statement, .job { font-size: 13px }
@@ -410,11 +407,14 @@ html[dir=rtl] #brand-rail li { direction:rtl }
 
 #brand-rail { cursor:grab; touch-action:pan-y pinch-zoom; overflow-anchor:none }
 #brand-rail.dragging { cursor:grabbing }
-#brand-rail img[src$="sazito.png"] { width:132px }
 #brand-rail img[src$="tavanito.jpg"] {
   object-fit:cover; width:86px; object-position:center;
   transform:scale(1.65); clip-path:inset(16% 23%); mix-blend-mode:screen;
 }
-#brand-rail li:has(img:is([src$="farafan.svg"],[src$="sazito.png"],[src$="gharar.svg"])) {
-  background:radial-gradient(ellipse 52% 42% at 50% 27%,#b1bdc6 0%,#a8b5bf 51%,transparent 100%);
+#brand-rail img:is([src$="farafan.svg"], [src$="sazito.png"], [src$="gharar.svg"]) {
+  box-sizing:border-box;
+  width:clamp(124px, 13vw, 144px);
+  padding:6px 12px;
+  border-radius:12px;
+  background-color:#e3e6e9;
 }
