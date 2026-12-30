@@ -156,13 +156,15 @@
       
       <article class="case" id="sarir"><details><summary><span class="visual"><img loading="lazy" alt="" decoding="async" src="images/thumb/sarir-home.1281f8de.webp"></span>
 <span class="case-name"><span>Sarir</span><span class="expand"><svg class="i plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span></span>
-            <span class="role">Building the Sarir site builder</span>
-            <span class="lead">I worked on Sarir’s site builder and multisite dashboard. A network can publish its catalogue on its main domain and give each show a dedicated subdomain.</span>
+            <span class="role">Multi-site content management and publishing platform</span>
+            <span class="lead">I lead the architecture and development of Sarir, a platform that lets podcast networks, publishers and cultural organizations manage multiple websites on shared infrastructure. Each site has its own domain, visual identity and content.</span>
           </summary>
           <div class="story">
-            <p>For example, Junoon has its own site on NewshaCast. I built the routing that selects the network theme and show archive from the hostname.</p>
-            <p>I wrote automated tests for tenant isolation and permissions, including checks that a user of one site cannot access another site’s content without authorization.</p>
-            <div class="toolkit"><strong>Technologies and tools</strong><ul dir="ltr"><li>Sarir CMS</li><li>Domain-based routing</li><li>Automated access tests</li></ul></div><div class="sources"><a class="link" href="https://junoonpodcast.newshacast.com/" target="_blank" rel="noopener noreferrer">Junoon on NewshaCast</a>
+            <p>The challenge was to support different businesses without building a separate system for each one.</p>
+            <p>I designed a single application that serves multiple websites, each with its own template and domain. For example, podcasts on the NewshaCast network, including Junoon, have dedicated sites on the same platform.</p>
+            <p>I designed a shared content model for podcasts, books and research reports.</p>
+            <p>I designed and implemented a gradual migration path from three separate Strapi backends to a custom CMS built on PostgreSQL. A per-site data source switch lets both generations run side by side so each site can move independently.</p>
+            <div class="toolkit"><strong>Technologies</strong><ul dir="ltr"><li>Next.js</li><li>PostgreSQL</li><li>Strapi</li></ul><div style="margin-block-start:18px"><strong>Architecture and engineering patterns</strong><ul dir="ltr"><li>Multi-Site Architecture</li><li>Host-based Routing</li><li>White-label Architecture</li><li>Incremental Migration</li><li>Schema-driven Content</li><li>Template Registry</li></ul></div></div><div class="sources"><a class="link" href="https://junoonpodcast.newshacast.com/" target="_blank" rel="noopener noreferrer">Junoon on NewshaCast</a>
               <a class="link" href="https://sarir-platform.com/" target="_blank" rel="noopener noreferrer">Visit Sarir</a></div>
           </div>
         </details>
