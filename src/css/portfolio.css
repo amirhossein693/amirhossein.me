@@ -456,3 +456,7 @@ dialog[data-project="more"] { width:min(880px,94vw) }
 html[lang=en] #focus p { line-height:1.7 }
 .duration { display:block; font-size:14px; color:var(--accent); font-weight:500; margin-top:3px }
 .roles .duration { font-size:13px; text-align:end }
+
+.address [hidden] { display:none }
+.reveal-email { font-size:18px; border-bottom:1px solid var(--accent); padding-block:6px }
+.reveal-email:hover { color:var(--accent) }

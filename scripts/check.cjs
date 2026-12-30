@@ -72,7 +72,9 @@ for (const [file, route] of [['index.html', ''], ['en.html', 'en.html']]) {
 for (const page of ['index.html', 'en.html']) {
   const html = read(page);
   const items = [...html.matchAll(/class="mini-project" href="(images\/more\/[^"]+)"/g)];
-  assert.equal(new Set(items.map(match => match[1])).size, 15);
+  assert.equal(new Set(items.map(match => match[1])).size, 14);
+  assert(!html.includes('mailto:') && !html.includes('@gmail.com'));
+  assert.deepEqual([...html.matchAll(/class="case" id="([^"]+)"/g)].slice(1,3).map(m => m[1]), ['gharar','ketab-express']);
   assert(html.indexOf('id="other-work"') > html.indexOf('id="gharar"'));
   assert(html.indexOf('id="other-work"') < html.indexOf('id="brands-title"'));
 }

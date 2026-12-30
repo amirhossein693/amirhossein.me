@@ -101,7 +101,9 @@
     <section id="focus" aria-labelledby="focus-title">
       <h2 class="rule" id="focus-title">My engineering focus</h2>
       <p class="focus-intro">In recent years, I’ve focused on software architecture, scalable platforms and infrastructure for digital content distribution. Today, I spend most of my time developing the <a href="#newshacast">NewshaCast</a> podcast ecosystem and building the infrastructure behind <a href="#audiya">Audiya</a>.</p>
-      <p>AI has become a significant part of my work, from using coding agents in software development to designing and building tools for audio production and processing.</p>
+      <p>At Sazito, I built tools our team could use across projects. I started <a href="#phoenix">Phoenix</a>, an open-source framework for server-rendered React applications, and later used it myself to build the booking interface for <a href="#dafaritours">Dafari Tours</a>.</p>
+      <p>At Audiya, I design the architecture, write code and monitor the services after release. I wanted creators to publish once and reach listeners both in Iran and abroad. I set up separate delivery infrastructure for the two regions while keeping a single subscription URL for each podcast.</p>
+      <p>I use AI agents in Cursor in my day-to-day engineering work. At NewshaCast, I also built a voice production studio with ElevenLabs. It lets producers split long scripts into sections and generate audio separately for each section or ad.</p>
     </section>
     <section id="work" aria-labelledby="selected">
       <h2 class="rule" id="selected">Selected work<svg class="i down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></h2>
@@ -133,6 +135,24 @@
         </article>
       </section>
       <div class="cases">
+      <article class="case" id="gharar"><details><summary><span class="visual"><img loading="lazy" alt="" decoding="async" src="images/thumb/gharar.webp"></span>
+<span class="case-name"><span>Gharar</span><span class="expand"><svg class="i plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span></span>
+            <span class="role">Full-stack development for a counseling and psychotherapy practice</span>
+            <span class="lead">I built and launched Gharar’s website and content dashboard. I’m now developing its intake and referral system.</span>
+          </summary>
+          <div class="story" style="max-width:46rem">
+            <p>The team can update service pages, therapist profiles and blog posts from the dashboard.</p>
+            <p>In the staging version of the CRM, I built a workflow that tracks individual care from intake and assessment through referral to the first session. Each step identifies who is responsible and what comes next.</p>
+            <p>I separated staging deployments from public website releases so the team can test the workflow before it goes live. The CRM is still in testing.</p>
+            <div class="sources"><a class="link" href="https://ghararteam.online/" target="_blank" rel="noopener noreferrer">Visit Gharar</a></div>
+          </div>
+        </details>
+      </article>
+      <article class="case" id="ketab-express"><details><summary><span class="visual"><img loading="lazy" alt="" decoding="async" src="images/more/ketab-express.webp"></span>
+<span class="case-name"><span>Ketab Express</span><span class="expand"><svg class="i plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span></span>
+            <span class="role">Online bookstore development</span>
+            <span class="lead">I developed Ketab Express with Next.js and Node.js, building an online bookstore for study guides and university entrance exam preparation.</span></summary>
+          <div class="story"><p>The homepage groups books into collections so students can compare covers, prices and discounts before opening a specific title.</p><div class="sources"><a class="link" href="images/more/ketab-express.webp" target="_blank" rel="noopener noreferrer">View the full storefront</a></div></div></details></article>
       
       <article class="case" id="sarir"><details><summary><span class="visual"><img loading="lazy" alt="" decoding="async" src="images/thumb/sarir-home.webp"></span>
 <span class="case-name"><span>Sarir</span><span class="expand"><svg class="i plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span></span>
@@ -224,19 +244,7 @@
           </div>
         </details>
       </article>
-      <article class="case" id="gharar"><details><summary><span class="visual"><img loading="lazy" alt="" decoding="async" src="images/thumb/gharar.webp"></span>
-<span class="case-name"><span>Gharar</span><span class="expand"><svg class="i plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span></span>
-            <span class="role">Full-stack development for a counseling and psychotherapy practice</span>
-            <span class="lead">I built and launched Gharar’s website and content dashboard. I’m now developing its intake and referral system.</span>
-          </summary>
-          <div class="story" style="max-width:46rem">
-            <p>The team can update service pages, therapist profiles and blog posts from the dashboard.</p>
-            <p>In the staging version of the CRM, I built a workflow that tracks individual care from intake and assessment through referral to the first session. Each step identifies who is responsible and what comes next.</p>
-            <p>I separated staging deployments from public website releases so the team can test the workflow before it goes live. The CRM is still in testing.</p>
-            <div class="sources"><a class="link" href="https://ghararteam.online/" target="_blank" rel="noopener noreferrer">Visit Gharar</a></div>
-          </div>
-        </details>
-      </article>
+
 </div>
       <section id="other-work" aria-labelledby="more-title">
         <h3 id="more-title">Other work</h3>
@@ -244,10 +252,6 @@
           <a class="mini-project" href="images/more/tavanito.webp">
             <img loading="lazy" decoding="async" src="images/more/tavanito.webp" alt="">
             <strong>Tavanito</strong><span>Service booking for people with disabilities</span>
-          </a>
-          <a class="mini-project" href="images/more/ketab-express.webp">
-            <img loading="lazy" decoding="async" src="images/more/ketab-express.webp" alt="">
-            <strong>Ketab Express</strong><span>Exam prep and study books</span>
           </a>
           <a class="mini-project" href="images/more/amg-centre.webp">
             <img loading="lazy" decoding="async" src="images/more/amg-centre.webp" alt="">
@@ -365,7 +369,8 @@
       <h2>Let’s talk about your project<span class="period" aria-hidden="true"></span></h2>
       <p>If you’re looking for an engineering partner, tell me what you’re building and where you’re stuck.</p>
       <div class="address" dir="ltr">
-        <a href="mailto:amirhossein693@gmail.com">amirhossein693@gmail.com</a>
+        <button type="button" class="reveal-email" hidden>Show email</button>
+        <noscript>amirhossein693 [at] gmail [dot] com</noscript>
         <button type="button" class="copy" title="Copy email" aria-label="Copy email" hidden><svg class="i copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 5.8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8.5a2 2 0 0 0 2 2h.8"/></svg></button>
         <span class="copied" role="status" dir="ltr"></span>
       </div>

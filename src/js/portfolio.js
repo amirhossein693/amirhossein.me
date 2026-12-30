@@ -6,15 +6,27 @@ const fa = document.documentElement.lang === 'fa';
 function initContact() {
   const button = document.querySelector('.copy');
   const feedback = document.querySelector('.copied');
-  const address = document.querySelector('.address a').textContent;
+  const reveal = document.querySelector('.reveal-email');
+  const address = () => ['amirhossein693', ['gmail', 'com'].join('.')].join('@');
+  function showAddress() {
+    if (!reveal.isConnected) return;
+    const link = document.createElement('a');
+    link.href = 'mailto:' + address();
+    link.textContent = address();
+    reveal.replaceWith(link);
+    link.focus();
+  }
+  reveal.hidden = false;
+  reveal.addEventListener('click', showAddress);
   if (!navigator.clipboard?.writeText) return;
   button.hidden = false;
   let clear;
   button.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(address);
+      await navigator.clipboard.writeText(address());
       feedback.textContent = fa ? 'کپی شد.' : 'Copied.';
     } catch {
+      showAddress();
       feedback.textContent = fa ? 'نشانی را انتخاب و کپی کنید.' : 'Select the address and copy it manually.';
     }
     clearTimeout(clear);
