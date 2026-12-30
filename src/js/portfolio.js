@@ -64,56 +64,92 @@ initCases();
 
 function initBrandRail() {
   const rail = document.getElementById('brand-rail');
-  const button = document.querySelector('.brand-toggle');
   const list = rail.querySelector('ul');
-  const clone = list.cloneNode(true);
-  clone.setAttribute('aria-hidden', 'true');
-  rail.append(clone);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = reduced.matches;
-  let visible = false, hovering = false, touching = false;
-  let frame, last, position = 0, width = list.offsetWidth;
+  // Keep the original in the middle so either direction is available immediately.
+  for (const side of ['before', 'after']) {
+    const copy = list.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    list[side](copy);
+  }
+  let width = list.offsetWidth;
+  let position = 0, pointer = null, lastX, lastTime, frame, resume;
+  let visible = false, hovering = false, resting = false;
+
+  function move(delta) {
+    if (!width) return;
+    position = ((position + delta) % width + width) % width;
+    rail.scrollLeft = width + position;
+  }
 
   function tick(now) {
-    const dt = Math.min(64, now - last);
-    last = now;
-    position = (position + dt * .036) % width;
-    rail.scrollLeft = Math.round(position);
+    move(Math.min(64, now - lastTime) * .036);
+    lastTime = now;
     frame = requestAnimationFrame(tick);
   }
 
   function sync() {
     cancelAnimationFrame(frame);
-    button.dataset.paused = String(paused);
-    const label = paused
-      ? (fa ? 'ادامهٔ حرکت برندها' : 'Play brand carousel')
-      : (fa ? 'توقف حرکت برندها' : 'Pause brand carousel');
-    button.setAttribute('aria-label', label);
-    button.title = label;
-    if (!visible || paused || hovering || touching || document.hidden ||
-        rail.matches(':focus-visible') || !width) return;
-    position = rail.scrollLeft % width;
-    last = performance.now();
+    if (!visible || reduced.matches || document.hidden || resting || hovering ||
+        pointer !== null || rail.matches(':focus-visible')) return;
+    lastTime = performance.now();
     frame = requestAnimationFrame(tick);
   }
 
-  button.hidden = false;
-  button.onclick = () => { paused = !paused; sync(); };
+  function rest() {
+    resting = true;
+    sync();
+    clearTimeout(resume);
+    resume = setTimeout(() => { resting = false; sync(); }, 1800);
+  }
+
   rail.onpointerenter = e => { hovering = e.pointerType === 'mouse'; sync(); };
   rail.onpointerleave = () => { hovering = false; sync(); };
-  rail.addEventListener('touchstart', () => { touching = true; sync(); }, {passive:true});
-  let resume;
-  function afterTouch() {
-    clearTimeout(resume);
-    resume = setTimeout(() => { touching = false; sync(); }, 1600);
+  rail.onpointerdown = e => {
+    if (!e.isPrimary || e.button !== 0 || pointer !== null) return;
+    rail.setPointerCapture(e.pointerId);
+    pointer = e.pointerId;
+    lastX = e.clientX;
+    rail.classList.add('dragging');
+    sync();
+  };
+  rail.onpointermove = e => {
+    if (pointer !== e.pointerId) return;
+    move(lastX - e.clientX);
+    lastX = e.clientX;
+  };
+  function release(e) {
+    if (pointer !== e.pointerId) return;
+    pointer = null;
+    rail.classList.remove('dragging');
+    rest();
   }
-  rail.addEventListener('touchend', afterTouch);
-  rail.addEventListener('touchcancel', afterTouch);
+  rail.onpointerup = rail.onpointercancel = rail.onlostpointercapture = release;
+  rail.addEventListener('wheel', e => {
+    const dx = e.deltaX || (e.shiftKey ? e.deltaY : 0);
+    if (!dx || e.ctrlKey || (!e.shiftKey && Math.abs(dx) < Math.abs(e.deltaY))) return;
+    e.preventDefault();
+    move(dx * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? rail.clientWidth : 1));
+    rest();
+  }, {passive:false});
+  rail.onkeydown = e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    move(list.firstElementChild.offsetWidth * (e.key === 'ArrowLeft' ? -1 : 1));
+  };
   rail.onfocus = rail.onblur = sync;
-  reduced.addEventListener('change', () => { paused = reduced.matches; sync(); });
+  reduced.addEventListener('change', sync);
   document.addEventListener('visibilitychange', sync);
-  new ResizeObserver(() => { width = list.offsetWidth; sync(); }).observe(list);
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(rail);
-  sync();
+  new ResizeObserver(() => {
+    const next = list.offsetWidth;
+    position *= next / (width || 1);
+    width = next;
+    move(0);
+  }).observe(list);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  }).observe(rail);
+  move(0);
 }
 initBrandRail();

@@ -387,10 +387,6 @@ nav a[href="#audiya"],#audiya-title { color:var(--accent) }
 .brands { margin-block-start:var(--unit) }
 .brand-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; border-top:1px solid var(--line); padding-block:22px }
 .brand-heading .rule { border:0; padding:0 }
-.brand-toggle { flex:none; display:grid; place-items:center; width:44px; height:44px; border-radius:50%; color:var(--accent); border:1px solid var(--line) }
-.brand-toggle:hover { background:#1c3039 }
-.brand-toggle[data-paused="true"] .pause,
-.brand-toggle[data-paused="false"] .resume { display:none }
 #brand-rail {
   display:flex; direction:ltr; overflow-x:auto; scrollbar-width:none;
   overscroll-behavior-x:contain; padding-block:28px 32px;
@@ -411,7 +407,14 @@ html[dir=rtl] #brand-rail li { direction:rtl }
   #brand-rail img { height:42px; width:98px }
   #brand-rail li { font-size:14px }
 }
-#brand-rail img[src$="sazito-color.png"] { width:128px }
-#brand-rail li:has(img:is([src$="farafan-color.png"],[src$="sazito-color.png"],[src$="tavanito-color.png"],[src$="gharar.svg"])) {
-  background: radial-gradient(ellipse 51% 45% at 50% 27%, #b7ced955 10%, transparent 99%);
+
+#brand-rail { cursor:grab; touch-action:pan-y pinch-zoom; overflow-anchor:none }
+#brand-rail.dragging { cursor:grabbing }
+#brand-rail img[src$="sazito.png"] { width:132px }
+#brand-rail img[src$="tavanito.jpg"] {
+  object-fit:cover; width:86px; object-position:center;
+  transform:scale(1.65); clip-path:inset(16% 23%); mix-blend-mode:screen;
+}
+#brand-rail li:has(img:is([src$="farafan.svg"],[src$="sazito.png"],[src$="gharar.svg"])) {
+  background:radial-gradient(ellipse 52% 42% at 50% 27%,#b1bdc6 0%,#a8b5bf 51%,transparent 100%);
 }
