@@ -463,3 +463,10 @@ html[lang=en] #focus p { line-height:1.7 }
 .toolkit ul { display:flex; flex-wrap:wrap; gap:7px; padding:0; margin:10px 0 0; list-style:none }
 [dir=rtl] .toolkit ul { justify-content:flex-end }
 .toolkit li { padding:4px 11px; border:1px solid #385051; background:#192b31; border-radius:9px; color:#d5eadf; font-weight:500; line-height:1.6; font-size:14px }
+
+.oss-badge {
+  position:absolute; top:5%; left:3%;
+  padding:3px 10px; border:1px solid #bcfa844d; border-radius:99px;
+  background:#0b1c19eb; color:var(--accent);
+  font-size:clamp(11px,1vw,13px); font-weight:700; line-height:1.6;
+}
