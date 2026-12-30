@@ -172,3 +172,24 @@ function initBrandRail() {
   move(0);
 }
 initBrandRail();
+
+// The current role began in Aban 1403. Count elapsed Persian calendar months.
+function updateTenure() {
+  const format = new Intl.DateTimeFormat('en-u-ca-persian', {
+    year:'numeric', month:'numeric', timeZone:'Asia/Tehran'
+  });
+  if (format.resolvedOptions().calendar !== 'persian') return;
+  const parts = Object.fromEntries(format.formatToParts().map(p => [p.type,p.value]));
+  const elapsed = (Number(parts.year) - 1403) * 12 + Number(parts.month) - 8;
+  if (!(elapsed > 0)) return;
+  const unit = (value, label, persian) => fa
+    ? value.toLocaleString('fa-IR') + ' ' + persian
+    : value + ' ' + label + (value === 1 ? '' : 's');
+  const years = Math.floor(elapsed / 12);
+  const months = elapsed % 12;
+  document.getElementById('current-tenure').textContent = [
+    years && unit(years, 'year', 'سال'),
+    months && unit(months, 'month', 'ماه')
+  ].filter(Boolean).join(fa ? ' و ' : ' ');
+}
+updateTenure();
