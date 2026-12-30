@@ -103,7 +103,7 @@
       <p class="focus-intro">In recent years, I’ve focused on software architecture, scalable platforms and infrastructure for digital content distribution. Today, I spend most of my time developing the <a href="#newshacast">NewshaCast</a> podcast ecosystem and building the infrastructure behind <a href="#audiya">Audiya</a>.</p>
       <p>At Sazito, I built tools our team could use across projects. I started <a href="#phoenix">Phoenix</a>, an open-source framework for server-rendered React applications, and later used it myself to build the booking interface for <a href="#dafaritours">Dafari Tours</a>.</p>
       <p>At Audiya, I design the architecture, write code and monitor the services after release. I wanted creators to publish once and reach listeners both in Iran and abroad. I set up separate delivery infrastructure for the two regions while keeping a single subscription URL for each podcast.</p>
-      <p>I use AI agents in Cursor in my day-to-day engineering work. At NewshaCast, I also built a voice production studio with ElevenLabs. It lets producers split long scripts into sections and generate audio separately for each section or ad.</p>
+      <p>I work with AI agents in my day-to-day software development. At NewshaCast, I built a voice production studio that lets producers split long scripts into sections and generate audio separately for each section or ad.</p>
     </section>
     <section id="work" aria-labelledby="selected">
       <h2 class="rule" id="selected">Selected work<svg class="i down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></h2>
@@ -112,14 +112,13 @@
           <div>
             <h3 id="audiya-title">Audiya</h3>
             <h4>Podcast hosting, distribution and monetization</h4>
-            <p>We launched Audiya with NewshaCast and Tehran Podcast. I built the publisher dashboard and the infrastructure connecting episode publishing, audio delivery, ad insertion and download reporting.</p>
+            <p>As Audiya’s CTO and co-founder, I design, build and operate our podcast infrastructure.</p>
+            <p>To reduce reliance on international connectivity in Iran, I designed separate delivery paths for listeners inside and outside the country. Publishers release each episode once, and listeners everywhere use the same feed URL.</p>
             <a class="link" href="https://www.audiya.pub/introduce">Explore Audiya</a>
           </div>
           <a class="visual" href="https://www.audiya.pub/introduce"><img loading="lazy" decoding="async" src="images/thumb/audiya-home.webp" width="1080" height="623" alt="Audiya introduction"></a>
         </div>
-        <div class="feature-points"><div><h4>Publishing and synchronization</h4><p>Publishers release each episode once. I built synchronization between Audiya and Audiya Creators so interrupted transfers can be retried without republishing.</p></div>
-  <div><h4>Regional delivery</h4><p>A single RSS address serves both regions. Audio requests follow a regional route, reducing reliance on overseas servers for playback in Iran.</p></div>
-  <div><h4>Download reporting</h4><p>I aligned both systems on Tehran time and separated today’s provisional counts from completed days so publishers can compare daily downloads consistently.</p></div></div>
+        <div class="audiya-scale"><p>From July through December 29, 2026, Audiya and Audiya Creators recorded over four million direct downloads. I also built a server-side pre-roll stitching system that produced more than 11,000 audio files with ads.</p><dl><div><dt>Direct downloads</dt><dd dir="ltr">4M+</dd></div><div><dt>Peak monthly downloads</dt><dd dir="ltr">1.3M+</dd></div><div><dt>Published podcasts</dt><dd dir="ltr">229</dd></div><div><dt>Audio files with pre-roll ads</dt><dd dir="ltr">11K+</dd></div></dl><small>Internal figures as of December 30, 2026. Downloads peaked in October and exclude third-party hosts.</small></div>
         <article class="case" id="audiya-engineering">
           <details>
             <summary><span class="case-name"><span>Inside Audiya</span><span class="expand" aria-hidden="true">+</span></span>
@@ -128,7 +127,7 @@
               <p>One podcast app played the entire ad but stopped at the transition to the episode. The timestamps in the combined audio stream fell out of sequence at the join.</p>
               <p>Joining the files without re-encoding was cheaper, but it produced a stream the player couldn’t handle. I changed the pipeline to re-encode the ad and episode together.</p>
               <p>Re-encoding required more CPU time. I capped concurrent encoding jobs and moved that work out of the playback request. Listeners can play the original episode while the ad version is being prepared.</p>
-              <div class="toolkit"><strong>Technologies and tools</strong><ul dir="ltr"><li>Next.js</li><li>TypeScript</li><li>Prisma</li><li>PostgreSQL</li><li>Redis</li><li>FFmpeg</li><li>Grafana</li></ul></div><div class="sources"><a class="link" href="https://www.audiya.pub/about" target="_blank" rel="noopener noreferrer">How Audiya started</a>
+              <p><strong>Publishing and synchronization</strong> — Publishers release each episode once. I built synchronization between Audiya and Audiya Creators so interrupted transfers can be retried without republishing.</p><p><strong>Regional delivery</strong> — A single RSS address serves both regions. Audio requests follow a regional route, reducing reliance on overseas servers for playback in Iran.</p><p><strong>Download reporting</strong> — I aligned both systems on Tehran time and separated today’s provisional counts from completed days so publishers can compare daily downloads consistently.</p><div class="toolkit"><strong>Technologies and tools</strong><ul dir="ltr"><li>Next.js</li><li>TypeScript</li><li>Prisma</li><li>PostgreSQL</li><li>Redis</li><li>FFmpeg</li><li>Grafana</li></ul></div><div class="sources"><a class="link" href="https://www.audiya.pub/about" target="_blank" rel="noopener noreferrer">How Audiya started</a>
                 <a class="link" href="https://www.audiya.pub/introduce" target="_blank" rel="noopener noreferrer">Visit Audiya</a></div>
             </div>
           </details>

@@ -470,3 +470,19 @@ html[lang=en] #focus p { line-height:1.7 }
   background:#0b1c19eb; color:var(--accent);
   font-size:clamp(11px,1vw,13px); font-weight:700; line-height:1.6;
 }
+
+.feature-top p + p { margin-top:12px }
+.audiya-scale { margin-block:clamp(36px,5vw,72px) 30px }
+.audiya-scale dl {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:20px 12px;
+  margin:24px 0 12px; padding-block:22px;
+  border-block:1px solid #49616a; text-align:center;
+}
+.audiya-scale dl div { display:flex; flex-direction:column-reverse; justify-content:flex-end }
+.audiya-scale dd { margin:0; color:var(--accent); font-size:clamp(28px,3vw,42px); font-weight:800; line-height:1.4 }
+.audiya-scale dt { font-size:15px; line-height:1.6 }
+.audiya-scale small { display:block; color:#b0c1cb; line-height:1.8 }
+@media(max-width:720px) {
+  .audiya-scale dl { grid-template-columns:repeat(2,1fr) }
+  .audiya-scale dt { font-size:14px }
+}
