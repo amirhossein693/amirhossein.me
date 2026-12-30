@@ -89,7 +89,7 @@
         <div class="byline" dir="ltr">امیرحسین احمدی</div>
         <h1 id="name">Amirhossein Ahmadi<span class="period" aria-hidden="true"></span></h1>
         <p class="job">CTO &amp; Co-founder of Audiya, NewshaCast and Sarir</p>
-        <p class="statement">At <a href="https://newshacast.com/">NewshaCast</a>, we work with podcasters who need a home for their show, a way to reach listeners and a source of revenue. I built the publishing, playback and advertising infrastructure for <a href="#audiya">Audiya</a>.</p>
+        <p class="statement">I lead engineering for <a href="#audiya">Audiya</a> at <a href="https://newshacast.com/">NewshaCast</a>. I design, build and operate the systems that publish podcasts, deliver audio and serve ads.</p>
         <div class="connections">
           <a class="primary" href="#contact">Work with me<svg class="i mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
           <a class="network" href="https://www.linkedin.com/in/amirhossein693/" aria-label="LinkedIn"><svg class="brand-icon" width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 2H3.4C2.6 2 2 2.6 2 3.4v17.2c0 .8.6 1.4 1.4 1.4h17.2c.8 0 1.4-.6 1.4-1.4V3.4c0-.8-.6-1.4-1.4-1.4ZM8 19H5V9.5h3ZM6.5 8.2a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 1 1 0 3.5ZM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4V19h-3V9.5h2.9v1.3h.04a3.13 3.13 0 0 1 2.82-1.54c3.04 0 3.54 2 3.54 4.54Z"/></svg></a>
@@ -100,10 +100,10 @@
     </section>
     <section id="focus" aria-labelledby="focus-title">
       <h2 class="rule" id="focus-title">My engineering focus</h2>
-      <p class="focus-intro">In recent years, I’ve focused on designing and building publishing platforms, especially the infrastructure behind podcast hosting and delivery.</p>
-      <p>At Audiya, I built a background job queue for audio processing so listeners can play the original episode while the ad-supported version is being prepared. I also automated deployments to our Iranian infrastructure with GitHub Actions.</p>
-      <p>At Sarir, I used a multi-tenant architecture to run sites with independent domains and themes on a shared platform. I wrote automated tests for data isolation and user permissions.</p>
-      <p>I use Cursor in my day-to-day engineering work. At NewshaCast, I built a studio with ElevenLabs that breaks long scripts into sections and turns text into narration and audio ads.</p>
+      <p class="focus-intro">In recent years I’ve focused on publishing infrastructure, from podcast delivery across two regions with different network constraints to multisite publishing on a shared platform.</p>
+      <p>At Audiya, I designed the delivery layer for listeners in Iran and abroad so we could change the infrastructure in either region without asking publishers to issue a new feed or listeners to resubscribe.</p>
+      <p>At Sarir, I implemented a multi-tenant architecture with a configurable content source per site, so we could migrate sites to the new dashboard independently.</p>
+      <p>I also built a voice production studio for NewshaCast using ElevenLabs. The team can split long scripts into segments and generate narration and audio ads in the same workspace.</p>
     </section>
     <section id="work" aria-labelledby="selected">
       <h2 class="rule" id="selected">Selected work<svg class="i down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></h2>
@@ -111,23 +111,23 @@
         <div class="feature-top">
           <div>
             <h3 id="audiya-title">Audiya</h3>
-            <h4>From publishing an episode to earning from it</h4>
-            <p>A podcaster publishes once in Audiya. Listeners tune in through their preferred app, and the creator can run a campaign on that episode.</p>
+            <h4>Podcast hosting, distribution and monetization</h4>
+            <p>We launched Audiya with NewshaCast and Tehran Podcast. I built the publisher dashboard and the infrastructure connecting episode publishing, audio delivery, ad insertion and download reporting.</p>
             <a class="link" href="https://www.audiya.pub/introduce">Explore Audiya</a>
           </div>
           <a class="visual" href="https://www.audiya.pub/introduce"><img loading="lazy" decoding="async" src="images/thumb/audiya-home.1699b27a.webp" width="1080" height="623" alt="Audiya introduction"></a>
         </div>
-        <div class="feature-points"><div><h4>A home for each show</h4><p>I built the routing in Sarir that gives each show its own subdomain, episode archive and network branding.</p></div>
-  <div><h4>One feed, two routes</h4><p>I designed separate audio delivery routes for listeners inside and outside Iran. The RSS address stays the same, so listeners don’t have to resubscribe.</p></div>
-  <div><h4>Pre-roll ads</h4><p>I built a queue that prepares a separate version of the episode with a pre-roll ad. Until it’s ready, listeners get the original audio.</p></div></div>
+        <div class="feature-points"><div><h4>Publishing and synchronization</h4><p>Publishers release each episode once. I built synchronization between Audiya and Audiya Creators so interrupted transfers can be retried without republishing.</p></div>
+  <div><h4>Regional delivery</h4><p>A single RSS address serves both regions. Audio requests follow a regional route, reducing reliance on overseas servers for playback in Iran.</p></div>
+  <div><h4>Download reporting</h4><p>I aligned both systems on Tehran time and separated today’s provisional counts from completed days so publishers can compare daily downloads consistently.</p></div></div>
         <article class="case" id="audiya-engineering">
           <details>
             <summary><span class="case-name"><span>Inside Audiya</span><span class="expand" aria-hidden="true">+</span></span>
-            <span class="lead">Why did a podcast app stop after an ad, and how did I fix it?</span></summary>
+            <span class="lead">Fixing playback that stopped at the end of a pre-roll ad</span></summary>
             <div class="story">
-              <p>I co-founded Audiya with NewshaCast and Tehran Podcast to help podcasters earn money from advertising.</p>
-              <p>When a podcaster asks “How many downloads did I get yesterday?” both dashboards need to agree on when yesterday ended. I aligned daily reports in Audiya and Audiya Creators to Tehran time and kept the current day’s figures provisional.</p>
-              <p>In one podcast app, the opening ad played but the episode never started. I re-encoded the ad and episode as one continuous track. That took more processing power, so I limited how many tracks could be processed at once.</p>
+              <p>One podcast app played the entire ad but stopped at the transition to the episode. The timestamps in the combined audio stream fell out of sequence at the join.</p>
+              <p>Joining the files without re-encoding was cheaper, but it produced a stream the player couldn’t handle. I changed the pipeline to re-encode the ad and episode together.</p>
+              <p>Re-encoding required more CPU time. I capped concurrent encoding jobs and moved that work out of the playback request. Listeners can play the original episode while the ad version is being prepared.</p>
               <div class="sources"><a class="link" href="https://www.audiya.pub/about" target="_blank" rel="noopener noreferrer">How Audiya started</a>
                 <a class="link" href="https://www.audiya.pub/introduce" target="_blank" rel="noopener noreferrer">Visit Audiya</a></div>
             </div>
@@ -139,11 +139,11 @@
       <article class="case" id="sarir"><details><summary><span class="visual"><img loading="lazy" alt="" decoding="async" src="images/thumb/sarir-home.1281f8de.webp"></span>
 <span class="case-name"><span>Sarir</span><span class="expand"><svg class="i plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span></span>
             <span class="role">Building the Sarir site builder</span>
-            <span class="lead">I built the routing in Sarir so each podcast network can list its shows on its main domain and give each show a site on its own subdomain.</span>
+            <span class="lead">I worked on Sarir’s site builder and multisite dashboard. A network can publish its catalogue on its main domain and give each show a dedicated subdomain.</span>
           </summary>
           <div class="story">
-            <p>For example, the podcast Junoon has its own page on NewshaCast. Sarir uses the address to load the NewshaCast theme and the episode archive for Junoon.</p>
-            <p>I made the content source configurable for each site. That meant we could move one site to the new dashboard while the others continued using their existing CMS.</p>
+            <p>For example, Junoon has its own site on NewshaCast. I built the routing that selects the network theme and show archive from the hostname.</p>
+            <p>I wrote automated tests for tenant isolation and permissions, including checks that a user of one site cannot access another site’s content without authorization.</p>
             <div class="sources"><a class="link" href="https://junoonpodcast.newshacast.com/" target="_blank" rel="noopener noreferrer">Junoon on NewshaCast</a>
               <a class="link" href="https://sarir-platform.com/" target="_blank" rel="noopener noreferrer">Visit Sarir</a></div>
           </div>
@@ -152,17 +152,17 @@
       <article class="case" id="newshacast"><details><summary>
             <span class="visual"><img loading="lazy" alt="" decoding="async" src="images/thumb/newshacast-home.7edb2bed.webp"></span>
             <span class="case-name"><span>NewshaCast</span><span class="expand"><svg class="i plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span></span>
-            <span class="role">Podcast network website</span><span class="lead">Each show has its own address. Listeners can go straight from the network catalogue to a show’s episode archive.</span>
-          </summary><div class="story"><p>I worked on the NewshaCast theme in Sarir and how each show appears on its own subdomain.</p>
+            <span class="role">Podcast network website</span><span class="lead">I implemented the NewshaCast network site and individual podcast pages on Sarir.</span>
+          </summary><div class="story"><p>The network catalogue links to individual show sites, each with a creator profile and episode archive under the NewshaCast visual identity.</p>
             <div class="sources"><a class="link" href="https://newshacast.com/" target="_blank" rel="noopener noreferrer">Explore NewshaCast</a></div>
           </div></details></article>
       <article class="case" id="phoenix"><details><summary><span class="visual"><img loading="lazy" alt="" decoding="async" src="images/thumb/phoenix.09df10b6.webp"></span>
 <span class="case-name"><span>Phoenix at Sazito</span><span class="expand"><svg class="i plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span></span>
             <span class="role">Open-source developer</span>
-            <span class="lead">I started Phoenix at Sazito so our team could reuse the same server-side rendering setup across React projects.</span>
+            <span class="lead">I started Phoenix at Sazito, an open-source framework that lets React projects share server-side rendering, route-level data loading and localization.</span>
           </summary>
           <div class="story">
-            <p>I made the first Phoenix commit in April 2019 and developed it with colleagues at Sazito. I worked on localization and added TypeScript support.</p>
+            <p>I began the project in 2019 and continued building it with the Sazito team. My contributions included localization and TypeScript support.</p>
             <p>Switching between Persian and English affects much more than the words on the page. Phoenix selects text direction, number formatting and calendar settings by locale. On the server it fetches the data each route needs before rendering the page.</p>
             <div class="sources"><a class="link" href="https://github.com/Sazito/phoenix" target="_blank" rel="noopener noreferrer">Repository</a>
               <a class="link" href="https://github.com/Sazito/phoenix/commit/24e79b361e063bad62d69a7af66a81612c4b60d2" target="_blank" rel="noopener noreferrer">First commit</a>
@@ -177,10 +177,10 @@
             <span class="visual"><img loading="lazy" decoding="async" alt="" src="images/thumb/dafari.7588737e.webp"></span>
             <span class="case-name"><span>Dafari Tours</span><span class="expand"><svg class="i plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span></span>
             <span class="role">Frontend development with Phoenix</span>
-            <span class="lead">I built this UAE tour booking site with Phoenix, the framework I started developing at Sazito.</span>
+            <span class="lead">I used Phoenix to build the frontend of a tour booking platform in the UAE.</span>
           </summary>
           <div class="story">
-            <p>I used Phoenix with React and TypeScript to build the interface where travelers could explore experiences like Dubai desert safaris and view individual tour details.</p>
+            <p>I built the tour listings and detail pages in React and TypeScript using the framework I had started at Sazito.</p>
             <div class="sources"><a class="link" href="https://github.com/Sazito/phoenix" target="_blank" rel="noopener noreferrer">Phoenix on GitHub</a></div>
           </div>
         </details>
@@ -188,7 +188,7 @@
       <article class="case" id="paynevesht"><details><summary><span class="visual"><img loading="lazy" alt="" decoding="async" src="images/thumb/paynevesht.7953d200.webp"></span>
 <span class="case-name"><span>Peynevesht</span><span class="expand"><svg class="i plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span></span>
             <span class="role">Full-stack development at Peynevesht</span>
-            <span class="lead">An author of one book can be the translator of another. I designed Peynevesht’s data model so each credit belongs to a specific book.</span>
+            <span class="lead">I modeled contributor roles per book, allowing the same person to be credited as an author on one title and a translator on another.</span>
           </summary>
           <div class="story">
             <p>I started building Peynevesht in 2023. Each book page lists its authors, translators and publisher, with separate purchase links for print, ebook and audiobook editions.</p>
@@ -204,11 +204,11 @@
       <article class="case" id="90tv"><details><summary><span class="visual"><img loading="lazy" alt="" decoding="async" src="images/thumb/90tv.78dd14de.webp"></span>
 <span class="case-name"><span>From the World Cup to 90TV</span><span class="expand"><svg class="i plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span></span>
             <span class="role">Frontend lead at 90TV</span>
-            <span class="lead">I worked on the site for a TV special covering the 2014 World Cup in Brazil, then led frontend development for 90TV.</span>
+            <span class="lead">After working on the 2014 World Cup special, I led frontend development for the official website of Navad, Adel Ferdosipour’s football show.</span>
           </summary>
           <div class="story">
-            <p>Navad was Adel Ferdosipour’s football show on Iranian television. Fans came to its website during matches for live scores and returned afterwards for highlights and updated league tables.</p>
-            <p>The archived homepage shows how we put breaking news, video, TV schedules and standings from several leagues on one page. My frontend work included Socket.IO and Sass.</p>
+            <p>On match days, the homepage brought together live scores, news, video and standings across multiple leagues.</p>
+            <p>I used Socket.IO for live updates in the frontend.</p>
             <div class="sources"><a class="link" href="images/portfolio/90tv.891af4b4.jpeg" target="_blank" rel="noopener noreferrer">Original site capture</a></div>
           </div>
         </details>
@@ -216,10 +216,10 @@
       <article class="case" id="bpikids"><details><summary><span class="visual"><img loading="lazy" alt="" decoding="async" src="images/thumb/bpikids.673a1728.webp"></span>
 <span class="case-name"><span>Bank Pasargad for kids</span><span class="expand"><svg class="i plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span></span>
             <span class="role">Interactive animation & game development</span>
-            <span class="lead">I coded interactive animations with KineticJS and released the site’s sliding puzzle as an open-source jQuery plugin.</span>
+            <span class="lead">I built interactive animations with KineticJS for Bank Pasargad’s children’s site and released the puzzle game as an open-source plugin.</span>
           </summary>
           <div class="story">
-            <p>To create a new puzzle, you only had to change the picture. My jQuery plugin splits an image into tiles on an HTML canvas. It lets the developer choose the grid size, set a time limit and decide what happens when a player solves the puzzle.</p>
+            <p>The jQuery and Canvas plugin lets developers change the image, grid size and time limit without modifying the game logic.</p>
             <p>I published the plugin in 2015.</p>
             <div class="sources"><a class="link" href="https://github.com/amirhossein693/jQuery-Puzzle-Plugin" target="_blank" rel="noopener noreferrer">Original plugin</a>
               <a class="link" href="images/portfolio/bpikids.5cee38c6.jpeg" target="_blank" rel="noopener noreferrer">Original site capture</a></div>
@@ -229,7 +229,7 @@
       <article class="case" id="gharar"><details><summary><span class="visual"><img loading="lazy" alt="" decoding="async" src="images/thumb/gharar.4c7b0703.webp"></span>
 <span class="case-name"><span>Gharar</span><span class="expand"><svg class="i plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span></span>
             <span class="role">Full-stack development for a counseling and psychotherapy practice</span>
-            <span class="lead">I built and launched the public website and its content management dashboard. I’m now developing the intake and referral system.</span>
+            <span class="lead">I built and launched Gharar’s website and content dashboard. I’m now developing its intake and referral system.</span>
           </summary>
           <div class="story" style="max-width:46rem">
             <p>The team can update service pages, therapist profiles and blog posts from the dashboard.</p>
@@ -333,11 +333,11 @@
         <ol>
         <li>
           <span class="when">2024 – present<small class="duration" id="current-tenure">2 years 2 months</small></span>
-          <div><h3>NewshaCast UG</h3><span class="role">CTO &amp; co-founder of Audiya, NewshaCast and Sarir</span><p>My work at the NewshaCast podcast network spans two products. I lead playback and advertising infrastructure for Audiya and built the multisite dashboard for Sarir.</p></div>
+          <div><h3>NewshaCast UG</h3><span class="role">CTO &amp; co-founder of Audiya, NewshaCast and Sarir</span><p>I’m responsible for architecture, implementation and deployment of Audiya’s podcast infrastructure. At Sarir I work on the publisher dashboard and NewshaCast network sites.</p></div>
         </li>
         <li>
           <span class="when">2019 – 2024<small class="duration">5 years 7 months</small></span>
-          <div><h3>Sazito</h3><span class="role">Lead frontend developer</span><p>At Sazito, we built an e-commerce platform that brought storefront setup and order management together so merchants could focus on selling. I built the tool that lets merchants tailor order forms to each product. I also worked on code splitting and Webpack build performance.</p></div>
+          <div><h3>Sazito</h3><span class="role">Lead frontend developer</span><p>At Sazito, we built an e-commerce platform that brought storefront and order management together so merchants could focus on selling. I led frontend development, built a configurable order form builder and worked on code splitting and Webpack build performance.</p></div>
         </li>
         <li>
           <span class="when">2017 – 2019<small class="duration">Span: 2 years 5 months</small></span>
