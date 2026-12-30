@@ -342,21 +342,21 @@ dialog:is([data-project=phoenix],[data-project=gharar]) img { object-fit:contain
 nav a[href="#audiya"],#audiya-title { color:var(--accent) }
 #audiya {
   padding:clamp(18px,3.5vw,48px);
-  margin-block-end:var(--unit);
+  margin-block-end:28px;
   border-radius:30px;
   background:radial-gradient(ellipse at 10% 0%,#22434a,transparent 65%),#101e25;
   border:1px solid #365059;
 }
 .feature-top { display:grid; grid-template-columns: .85fr 1.15fr; gap:5%; align-items:center }
 #audiya-title { font-size:clamp(44px,6vw,80px); line-height:1.35; font-weight:900 }
-.feature-top h3 { font-size:clamp(21px,2vw,28px); text-wrap:balance; margin-bottom:12px }
+.feature-top h4 { margin:0; font-weight:730; line-height:1.55; font-size:clamp(21px,2vw,28px); text-wrap:balance; margin-bottom:12px }
 #audiya p { color:#c4d3da; text-wrap:pretty }
 .feature-top .link { margin-top:12px }
 .feature-top .visual { aspect-ratio:1728/996; box-shadow:0 16px 42px #020b1259 }
 .feature-top .visual:hover img { transform:scale(1.02) }
 .feature-points { display:grid; grid-template-columns:repeat(3,1fr); gap:4%; margin-block:clamp(26px,4vw,55px) }
 .feature-points div { border-top:1px solid #49616a; padding-top:18px }
-.feature-points h3 { font-size:19px; margin-bottom:8px; color:var(--accent) }
+.feature-points h4 { margin:0; font-weight:730; line-height:1.55; font-size:19px; margin-bottom:8px; color:var(--accent) }
 .feature-points p { font-size:16px }
 #audiya-engineering { height:auto; border-radius:16px; padding:18px 24px; background:#08151c99 }
 #audiya-engineering .case-name { margin:0; font-size:20px }
