@@ -486,3 +486,15 @@ html[lang=en] #focus p { line-height:1.7 }
   .audiya-scale dl { grid-template-columns:repeat(2,1fr) }
   .audiya-scale dt { font-size:14px }
 }
+
+.visual.sazito-cover {
+  display:grid; place-items:center;
+  background:linear-gradient(130deg,#d9d4ff,#fff5f6 51%,#ffe4be);
+}
+.sazito-cover::before,.sazito-cover::after {
+  content:""; position:absolute; width:64%; aspect-ratio:1; border-radius:50%;
+  border:1px solid #fff9; box-shadow:0 0 0 18px #ffffff38,0 0 0 38px #ffffff40,0 0 0 60px #ffffff28;
+}
+.sazito-cover::before { left:-27%; bottom:-67%; background:linear-gradient(130deg,#564ac5,#e056a5) }
+.sazito-cover::after { right:-30%; top:-70%; background:linear-gradient(140deg,#fb6598,#ffbd54) }
+.visual.sazito-cover img { z-index:1; width:min(51%,296px); height:auto; object-fit:contain }

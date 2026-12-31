@@ -73,7 +73,7 @@ for (const page of ['index.html', 'en.html']) {
   const html = read(page);
   const items = [...html.matchAll(/class="mini-project" href="(images\/more\/[^"]+)"/g)];
   assert.equal((html.match(/<\/a><template><p class="lead">/g) || []).length, 14);
-  assert.equal((html.match(/class="toolkit"/g) || []).length, 25);
+  assert.equal((html.match(/class="toolkit"/g) || []).length, 26);
   assert.equal(new Set(items.map(match => match[1])).size, 14);
   assert(!html.includes('mailto:') && !html.includes('@gmail.com'));
   assert.deepEqual([...html.matchAll(/class="case" id="([^"]+)"/g)].slice(1,3).map(m => m[1]), ['gharar','ketab-express']);
